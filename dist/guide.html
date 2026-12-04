@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1420">
+  <meta name="description" content="AI Trade 交易研究台详细使用手册。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+  <title>使用手册 · AI Trade</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <a class="skip" href="#manual">跳到主要内容</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a href="./index.html" class="brand"><img src="./mark.svg" alt="" width="38" height="38"><span><strong>AI Trade</strong><small>交易研究台</small></span></a>
+      <nav class="main-nav" aria-label="工作台">
+        <a href="./index.html#market">行情总览</a><a href="./index.html#replay">策略回放</a><a href="./index.html#risk">风险测算</a>
+        <a href="./guide.html" aria-current="page">使用手册</a>
+      </nav>
+      <div class="local-badge"><span></span> 浏览器本地计算</div>
+    </div>
+  </header>
+  <main class="shell manual-shell" id="manual">
+    <header class="manual-head">
+      <p class="eyebrow">USER GUIDE · V1.0</p>
+      <h1>交易研究台使用手册</h1>
+      <p class="lead muted">从导入报价、验证规则，到在交易平台外做独立决策。</p>
+    </header>
+    <div class="manual-layout">
+      <aside class="panel contents" aria-label="手册目录">
+        <h2>目录</h2>
+        <nav>
+          <a href="#start">第一次使用</a><a href="#import">行情文件格式</a>
+          <a href="#market">读图与数据核对</a><a href="#replay">策略回放</a>
+          <a href="#risk">单笔风险测算</a><a href="#study">原项目与黄金案例</a>
+          <a href="#checklist">转到交易平台前</a><a href="#support">排错与本地运行</a>
+        </nav>
+      </aside>
+      <div class="manual-body">
+        <section id="start" class="panel">
+          <h2>第一次使用</h2>
+          <ol>
+            <li>打开 <a href="./index.html#market">行情总览</a>。先用内置 XAU/USD 或 BTC/USDT 合成日线。图左上角「合成样本」表示所有价格是练习数据，并非实时行情。</li>
+            <li>选「90 根」观察走势，移动指针或聚焦图表后按左右键，看指定 K 线的开高低收。「下载当前行情 CSV」导出<strong>当前数据集全部 K 线</strong>，不受图表显示范围限制。</li>
+            <li>进 <a href="./index.html#replay">策略回放</a>，用默认参数跑一次；再只把单边总摩擦从 10 bp 改为 20 bp，重跑对比净收益、回撤和交易笔数。</li>
+            <li>进 <a href="./index.html#risk">风险测算</a>，先复算预填的做空例子，再填自己的<strong>模拟</strong>价格。页面独立计算，不把图表报价自动带入订单。</li>
+            <li>换成自己的历史数据：从有权使用的数据源导出 CSV 或 JSON，在网站点「导入行情」，从下拉框选正确标的。</li>
+          </ol>
+          <p class="notice">导入文件在此浏览器标签页的内存中读取，不上传、不写入浏览器长期存储。刷新、关闭页面或再次导入会替换结果；留档请下载 CSV。站点没有行情推送、下单、账户同步或服务器端回测。</p>
+        </section>
+        <section id="import" class="panel">
+          <h2>行情文件格式</h2>
+          <p>选择 UTF-8 编码的 CSV、TSV 或 JSON；支持 UTF-8 BOM。单文件 ≤ 8 MiB，每组 2–20,000 根，合计最多 60 组、150,000 根。回放还要求窗口、因子预热和成交延迟都够长。</p>
+          <h3>CSV / TSV</h3>
+          <p>必须有时间、开盘、最高、最低、收盘；成交量可省略或留空。列名支持 <code>time / date / timestamp</code>、<code>open / high / low / close / volume</code>，也支持「时间，开盘，最高，最低，收盘，成交量」。逗号、制表符或分号均可，文件内统一使用一种分隔符，数字用小数点且不加千位符。</p>
+          <pre><code>time,open,high,low,close,volume
+2026-12-01,3620,3660,3590,3650,100
+2026-12-02,3650,3690,3630,3680,120
+2026-12-03,3680,3720,3660,3710,142
+2026-12-04,3710,3730,3665,3692,115</code></pre>
+          <p class="small">上面四行是格式练习，可验图表和导出。它们不是黄金历史报价，也不足以跑默认 20 根突破策略。</p>
+          <h3>JSON</h3>
+          <p>单组支持 <code>{ "symbol": "...", "candles": [...] }</code> 或直接 K 线数组。数组元素可用上述字段的对象，或 <code>[t,open,high,low,close,volume]</code>。也兼容 Trader-Archives 的多标的行情字典：每个键名对应一个对象，K 线在 <code>c</code> 中。</p>
+          <pre><code>{
+  "synthetic:spot:XAUUSD": {
+    "pair": "XAUUSD",
+    "c": [
+      ["2026-12-01T00:00:00Z",3620,3660,3590,3650,100],
+      ["2026-12-02T00:00:00Z",3650,3690,3630,3680,120]
+    ]
+  }
+}</code></pre>
+          <ul>
+            <li><strong>时间是 K 线开盘时刻。</strong>日期 <code>2026-12-04</code> 视为 UTC 当日零点；带时分秒请写 <code>2026-12-04T20:00:00+08:00</code> 或 <code>2026-12-04T12:00:00Z</code>，两者等价。也收 10 位 Unix 秒和 13 位 Unix 毫秒。</li>
+            <li>同组数据按时间重排，重复时间、冲突的 OHLC、负成交量会报错。常用间隔是相邻时点差的中位数估计；市场休市和数据缺口<strong>不填虚拟价格</strong>。</li>
+            <li>新文件替换上一批导入数据；如果文件内含多组，浏览器保留各组供切换。文件解析失败时保留原数据，不自动修复。</li>
+          </ul>
+        </section>
+        <section id="market" class="panel">
+          <h2>读图与数据核对</h2>
+          <ol>
+            <li>先核对右侧「本次数据」的标的、来源、日期范围、时间间隔。现货、期货、CFD 若有不同报价，不混在同一组。</li>
+            <li>顶部「末根收盘」是所载文件最后一行的 close 字段；如果该根还没收盘，这只是文件快照。大跨度图会切换到收盘线抽样，顶部极值仍从可见范围内的原始数据计算。</li>
+            <li>「区间涨跌」=（末根收盘 / 首根收盘 − 1）×100%。不是账户收益，不含任何买卖成本。</li>
+            <li>表格和图均显示北京时间。导出 CSV 写带 <code>Z</code> 的 UTC 开盘时刻，可再导回。脱离图表范围或切换数据后，先重新确认日期和口径。</li>
+          </ol>
+        </section>
+        <section id="replay" class="panel">
+          <h2>策略回放：先和同窗口基准比</h2>
+          <h3>参数与成交规则</h3>
+          <ul>
+            <li><strong>窗口</strong>：日期按北京时间，首尾日期均包含。窗口前记录只预热，不继承持仓。每个版本都从同一笔初始资金和空仓开始。</li>
+            <li><strong>突破基线</strong>：空仓时，某根<strong>收盘</strong>严格高于此前 N 根的最高价，则之后第 1 根（或选择第 2 根）可用 K 线开盘模拟入场。持有时，收盘严格低于此前 M 根最低价，则同样延迟离场。只做多、无杠杆，用可用模拟资金建仓，最后一根收盘结算。</li>
+            <li><strong>周线版</strong>：仅当日线周期和预热足够时出现。收盘信号时，上一已完成 UTC 周收盘须高于最近 W 个已完成周收盘的均值，退出条件不变。进入新周后才确认上一周；数据第一周一律不计，缺整周或单周少于三根时重建预热。两版实际暴露不同，不直接把相对收益叫作 Alpha。</li>
+            <li><strong>持有 / 空仓</strong>：持有在窗口首根开盘买入，末根收盘卖出；空仓无成本、净收益 0。持有和突破都应用同一摩擦假设。</li>
+            <li><strong>摩擦与末根</strong>：1 bp = 0.01%。每边成本 = 该边参考成交名义金额 × 摩擦率；可把手续费和假设滑点合在这一个参数里，别重复扣。导入则默认排除源文件最后一根，以防未收盘；若确认全是闭合 K 线可取消勾选。</li>
+          </ul>
+          <h3>读结果和导出</h3>
+          <ol>
+            <li>先看各版的净收益、最大回撤和暴露根数。回撤使用每根收盘权益，盘中最坏亏损可能更大；累计成本已进入净收益。</li>
+            <li>下方按版本看模拟成交，最多展示最近 25 笔。「导出成交 CSV」包含该版全部成交、信号 K 线时点与出入场参考价。期末结算行的退出日期写的是<strong>最后一根 K 线开盘时间</strong>，价用其收盘；这不是逐笔成交时间。</li>
+            <li>零成交也保留。先锁定参数与评估窗口，再分别改变摩擦或成交延迟；用后面的时间窗口复核。效果只在一个窗口成立，或结果对假设敏感，就停在观察。</li>
+          </ol>
+          <p class="notice warn">只有 OHLC 就没有盘口、成交顺序和保证金细节。回放假设能以参考价加统一摩擦买卖，不等于可真实买卖。导入的数据源若有缺口，下一根“可用开盘”可能与实际下一根不同。</p>
+        </section>
+        <section id="risk" class="panel">
+          <h2>单笔风险测算：练习一次做空</h2>
+          <p>填账户模拟权益、方向、入场、止损、目标和允许的损失。所有金额用同一报价币；数量代表线性标的单位，不是券商的「手」或「张」。</p>
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">参数</th><th scope="col">预填示例</th><th scope="col">含义</th></tr></thead>
+            <tbody>
+              <tr><td>方向 / 价格</td><td>空；3,800 / 3,830 / 3,730</td><td>做空时目标 &lt; 入场 &lt; 止损；做多时顺序相反。</td></tr>
+              <tr><td>权益 / 风险</td><td>10,000 / 0.5%</td><td>计划风险 50 报价单位，不是最大可能损失。</td></tr>
+              <tr><td>名义上限 / 步长</td><td>100% 权益 / 0.01</td><td>数量还受名义敞口约束，并按步长向下取整；这不是交易所保证金或倍数设置。</td></tr>
+              <tr><td>摩擦 / 持有成本</td><td>每边 8 bp / 总计 0 bp</td><td>前者按入场和退出各自名义金额算；后者按入场名义金额一次计入，可放入估算的借贷或资金费支出。</td></tr>
+              <tr><td>止损压力</td><td>额外不利 50 bp</td><td>做空高于止损成交，做多低于止损成交；同比估算退出摩擦。</td></tr>
+            </tbody></table></div>
+          <p class="scenario">上例约为 <strong>1.38 单位</strong>、计划止损亏损 <strong>49.82</strong>、到目标预计净盈 <strong>88.29</strong>、净盈亏比约 <strong>1.77 R</strong>。单独加上跳空压力后，亏损约 <strong>76.27</strong>，超过计划风险 50。</p>
+          <p>净盈亏 = 方向价格变动 × 数量 − 两边摩擦 − 持有成本。数量由「风险预算 ÷ 每单位止损净亏」与「名义价值上限 ÷ 入场价」两者取小，再按步长截断。平衡价是预计净盈亏刚好为零的退出价。</p>
+          <p class="notice warn">反向合约、期权、分档强平、融券可用量、多币种结算及订单触发源不在这个线性模型里。要用期货或 CFD 时，先从经纪商或交易所的正式合约说明核对报价、合约乘数、保证金和隔夜费用。</p>
+        </section>
+        <section id="study" class="panel">
+          <h2>原项目与黄金案例</h2>
+          <p>交易台来自本地交易工作台：观察先于结论，保留数据出处；写清触发、失效、成本和对照。只发布网站代码和派生研究摘要，原始推文、文章、直播和图集仍在原项目。可从 <a href="https://github.com/suoha888/Trader-Archives/tree/e41e1cfeaabba010ef2e438f805c050479699bb5">Trader-Archives 固定快照</a>读取自己的本地副本；例如导入 <code>vida_bwe/data/vida_bwe_klines.json</code> 再选序列。</p>
+          <p><strong>旧复盘的教训</strong>：本地 H-01 实验中，日线突破加入周线过滤，在早窗净收益上升，在留出窗却由 +34.47% 降至 +17.23%。这属于固定历史数据和成交假设下的对照，不是盈利承诺。本网页的保守完整周确认、数据窗或输入不同，结果未必逐笔相同。</p>
+          <p><strong>黄金观察示范</strong>：2026-12-05 05:06（北京时间）留档时，Kitco 报 3,783.50 美元/盎司，日内曾到 3,630.00 与 3,790.50。结合当时的小时数据，3,730 用作短线转弱观察，3,630 用作日内反转的日线失效观察。它们是历史观察点，不是本站的买卖提示；更换数据和日期后重做结构判断。 <a href="https://www.kitco.com/charts/gold">Kitco 报价</a> · <a href="https://metalcharts.org/xauusd-historical-data#xauusd-hourly-data">小时行情口径</a></p>
+        </section>
+        <section id="checklist" class="panel">
+          <h2>转到其他交易平台前</h2>
+          <ol>
+            <li><strong>检查时点与标的：</strong>以实际交易平台的盘口、时区、合约标识和价格单位重新核对。不要用合成行情、历史参考价或另一市场的价格填真实订单。</li>
+            <li><strong>从单位换到手数：</strong>确认一手包含多少单位、最小下单量、价格步进、计价币和可成交规模。名义敞口不是保证金额，也不是可承担损失。</li>
+            <li><strong>重核费用和退出：</strong>把买卖价差、成交滑点、佣金、资费、跨夜、借贷和换汇分别检查一次。询价和止损触发价可能不同；跳空与滑点可超过计划亏损。</li>
+            <li><strong>保留观察或跳过：</strong>如果真实点差、成交深度、时间条件或风控预算已变，先重算。只在你独立选择的平台操作；本站不会点击、同步或提交订单。</li>
+          </ol>
+        </section>
+        <section id="support" class="panel">
+          <h2>排错与本地运行</h2>
+          <ul>
+            <li><strong>图有数据但回放报预热不足：</strong>导入更长时间范围，或减少参数；对 20 周过滤建议至少准备 6 个月的日线预热。改规则后不要继续沿用旧回放结论。</li>
+            <li><strong>导入显示行错误：</strong>复查编码、列数、显式时区、重复时间与 OHLC。Excel 导出选「CSV UTF-8」，不要把账户流水当行情数据。</li>
+            <li><strong>数据末端少一个交易日：</strong>检查「排除数据末根」；只有数据确为已收盘记录时才取消。</li>
+            <li><strong>刷新后数据没了：</strong>产品设计为标签页内存计算。用导出保存；风险场景输入可自行记在交易日志中。</li>
+          </ul>
+          <h3>从源码启动</h3>
+          <pre><code>git clone https://github.com/kkyu123/ai_trade.git
+cd ai_trade
+npm start
+npm test</code></pre>
+          <p>在 Node.js 22+ 环境下运行。<code>npm start</code> 默认监听本机 <code>http://127.0.0.1:4173/</code>，<code>npm test</code> 在另一终端运行。依赖全是 Node 和浏览器内置功能，无需安装 npm 包。通过 HTTP 打开页面，不双击模块化 HTML 文件。</p>
+          <p><a href="https://github.com/kkyu123/ai_trade">查看 GitHub 源码</a> · <a href="./index.html">返回交易研究台</a></p>
+        </section>
+      </div>
+    </div>
+    <footer class="footer"><span>AI Trade · 使用手册</span><span>产品口径：历史、模拟与执行准备</span></footer>
+  </main>
+</body>
+</html>

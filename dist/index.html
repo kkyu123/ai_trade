@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1420">
+  <meta name="description" content="AI Trade 交易研究台：查看历史行情、回放固定规则，演练交易风险。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+  <title>AI Trade · 交易研究台</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./theme.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a href="#market" class="brand" aria-label="AI Trade 交易研究台首页">
+        <img src="./mark.svg" alt="" width="38" height="38">
+        <span><strong>AI Trade</strong><small>交易研究台</small></span>
+      </a>
+      <nav class="main-nav" aria-label="工作台">
+        <a href="#market" data-view="market" aria-current="page">行情总览</a>
+        <a href="#replay" data-view="replay">策略回放</a>
+        <a href="#risk" data-view="risk">风险测算</a>
+        <a href="./guide.html">使用手册</a>
+      </nav>
+      <div class="local-badge"><span></span> 浏览器本地计算</div>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    <noscript><p class="notice error">请启用 JavaScript 以使用图表和本地模拟。</p></noscript>
+    <section class="intro" aria-labelledby="workspace-title">
+      <div>
+        <p class="eyebrow">MARKET RESEARCH</p>
+        <h1 id="workspace-title">交易研究工作台</h1>
+        <p class="muted lead">看历史结构，比较规则收益，先算成本与损失。</p>
+      </div>
+      <div class="import-tools">
+        <label class="compact-label" for="dataset">当前数据集</label>
+        <select id="dataset" aria-label="当前数据集">
+          <option value="xau-demo">XAU/USD · 合成样本</option>
+          <option value="btc-demo">BTC/USDT · 合成样本</option>
+        </select>
+        <input id="file" type="file" accept=".csv,.tsv,.json,text/csv,application/json,text/tab-separated-values" hidden>
+        <button class="button primary" id="import" type="button">导入行情</button>
+      </div>
+    </section>
+    <p id="file-status" class="file-status muted" role="status" aria-live="polite">内置合成样本不是实时价格。支持 CSV、TSV、JSON；文件不上传。</p>
+    <div id="market" class="view" aria-label="行情总览">
+      <section class="stats" aria-label="当前可见区间统计">
+        <article class="stat">
+          <p>末根收盘 <span class="pill" id="data-kind">合成样本</span></p>
+          <strong id="latest">—</strong><small id="latest-time">—</small>
+        </article>
+        <article class="stat">
+          <p>区间涨跌</p><strong id="change">—</strong><small>首末两根收盘价比较</small>
+        </article>
+        <article class="stat">
+          <p>区间最高 / 最低</p><strong id="extremes" class="stat-pair">—</strong><small id="bar-count">—</small>
+        </article>
+      </section>
+      <div class="market-layout">
+        <section class="panel price-panel" aria-labelledby="chart-title">
+          <div class="panel-head">
+            <div><p class="eyebrow subdued">PRICE STRUCTURE</p><h2 id="chart-title">行情结构</h2></div>
+            <div class="range" role="group" aria-label="图表显示范围">
+              <button type="button" data-range="30" aria-pressed="false">30 根</button>
+              <button type="button" data-range="90" aria-pressed="true">90 根</button>
+              <button type="button" data-range="all" aria-pressed="false">全部</button>
+            </div>
+          </div>
+          <div id="price-chart" class="plot" tabindex="0" role="img" aria-label="历史行情图。按左右键查看每根 K 线。"></div>
+          <p id="cursor" class="cursor-readout">—</p>
+          <div class="panel-foot">
+            <span id="chart-meta">北京时间（UTC+8）</span>
+            <button id="export-data" type="button" class="button secondary sm">下载当前行情 CSV</button>
+          </div>
+        </section>
+        <aside class="market-aside">
+          <section class="panel dataset-panel" aria-labelledby="about-data">
+            <div class="eyebrow subdued">DATA SOURCE</div>
+            <h2 id="about-data">本次数据</h2>
+            <p id="data-label" class="dataset-name">XAU/USD</p>
+            <dl class="meta-list">
+              <div><dt>来源</dt><dd id="source">—</dd></div>
+              <div><dt>时间范围</dt><dd id="coverage">—</dd></div>
+              <div><dt>主要间隔</dt><dd id="interval">—</dd></div>
+              <div><dt>文件分组</dt><dd id="group-name">—</dd></div>
+            </dl>
+            <a href="./guide.html#import" class="text-link">查看导入格式</a>
+          </section>
+          <section class="panel archive-panel" aria-labelledby="archive-title">
+            <p class="eyebrow warm">RESEARCH NOTE</p>
+            <h2 id="archive-title">黄金观察档案</h2>
+            <p class="muted">2026-12-05 北京时间快照。以下用于回顾当时如何定义转弱和失效，与左图数据独立，不是当前行情。</p>
+            <dl class="level-list">
+              <div><dt>原计划撤销条件</dt><dd>3,800 上方站稳</dd></div>
+              <div><dt>当时短线转弱观察</dt><dd>3,730 下方收盘</dd></div>
+              <div><dt>当日日线失效观察</dt><dd>3,630 下方收盘</dd></div>
+            </dl>
+            <a href="./guide.html#study" class="text-link">查看研究依据与出处</a>
+          </section>
+        </aside>
+      </div>
+      <section class="panel recent-panel" aria-labelledby="recent-title">
+        <div class="panel-head"><div><h2 id="recent-title">最近 K 线</h2><p class="muted">末六根 · 按北京时间展示开盘时刻</p></div></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">开盘时间</th><th scope="col">开盘</th><th scope="col">最高</th><th scope="col">最低</th><th scope="col">收盘</th><th scope="col">成交量</th></tr></thead>
+          <tbody id="recent"></tbody>
+        </table></div>
+      </section>
+    </div>
+    <div id="replay" class="view" hidden aria-labelledby="replay-title">
+      <section class="panel">
+        <div class="panel-head">
+          <div><p class="eyebrow subdued">STRATEGY REPLAY</p><h2 id="replay-title">固定规则回放</h2>
+          <p class="muted">只模拟做多与空仓；信号用已结束 K 线，下一根或下两根开盘作成交参考。对照持有和空仓。</p></div>
+        </div>
+        <form id="replay-form" novalidate>
+          <div class="form-grid">
+            <label class="field"><span>起始日期（北京）</span><input type="date" name="from" required></label>
+            <label class="field"><span>结束日期（北京）</span><input type="date" name="to" required></label>
+            <label class="field"><span>模拟初始资金</span><input type="number" name="starting" min="1" step="any" value="10000"></label>
+            <label class="field"><span>入场回看 / 根</span><input type="number" name="entry" min="2" max="250" value="20"></label>
+            <label class="field"><span>退出回看 / 根</span><input type="number" name="exit" min="2" max="250" value="10"></label>
+            <label class="field"><span>周线过滤 / 周（日线数据）</span><input type="number" name="week" min="2" max="52" value="20"></label>
+            <label class="field"><span>单边总摩擦 / bp</span><input type="number" name="bp" min="0" max="1000" step="any" value="10"></label>
+            <label class="field"><span>信号后第几根开盘</span><select name="delay"><option value="1">第 1 根</option><option value="2">第 2 根</option></select></label>
+            <label class="checkbox field check-field"><input type="checkbox" name="dropLast"><span>排除数据末根（可能未收盘）</span></label>
+          </div>
+          <div class="actions-row"><button class="button primary" type="submit">运行回放</button><p class="muted">1 bp = 0.01%。各版本窗口相同，期末统一结算。</p></div>
+        </form>
+        <p id="replay-status" class="notice" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel" id="replay-output" hidden aria-labelledby="equity-title">
+        <div class="panel-head"><div><h2 id="equity-title">资金曲线</h2><p id="tested-window" class="muted">—</p></div></div>
+        <div id="equity-legend" class="plot-legend" aria-label="曲线图例"></div>
+        <div id="equity-chart" class="plot" role="img" aria-label="各回放版本窗口内的资金曲线，下面有完整指标。"></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">版本</th><th scope="col">净收益</th><th scope="col">最大回撤</th><th scope="col">已结算往返</th><th scope="col">暴露 / 总根数</th><th scope="col">累计成本</th></tr></thead>
+          <tbody id="comparison"></tbody>
+        </table></div>
+        <p class="small muted subnote">回撤用每根 K 线收盘估值，盘中可能更大；回放不模拟盘口排队、滑点跳变或保证金。没有真实成交。</p>
+      </section>
+      <section class="panel" id="replay-trades" hidden aria-labelledby="trades-title">
+        <div class="panel-head wrap">
+          <div><h2 id="trades-title">模拟成交记录</h2><p class="muted" id="trade-count">—</p></div>
+          <div class="inline-controls">
+            <select id="trade-mode" aria-label="成交记录版本"></select>
+            <button class="button secondary sm" id="export-trades" type="button">导出成交 CSV</button>
+          </div>
+        </div>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">进场时间 / 参考价</th><th scope="col">离场时间 / 参考价</th><th scope="col">数量</th><th scope="col">净盈亏</th><th scope="col">退出原因</th></tr></thead>
+          <tbody id="trade-table"></tbody>
+        </table></div>
+      </section>
+    </div>
+    <div id="risk" class="view" hidden aria-labelledby="risk-title">
+      <div class="risk-layout">
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow subdued">RISK SCENARIO</p><h2 id="risk-title">单笔风险测算</h2>
+            <p class="muted">按线性 USD 或报价币计价。可做多或做空；预填是练习数字，与行情不联动。</p></div></div>
+          <form id="risk-form" novalidate>
+            <div class="form-grid two">
+              <label class="field"><span>方向</span><select name="direction"><option value="short">做空</option><option value="long">做多</option></select></label>
+              <label class="field"><span>模拟账户权益</span><input name="capital" type="number" step="any" min="1" value="10000"></label>
+              <label class="field"><span>入场价</span><input name="entry" type="number" step="any" value="3800"></label>
+              <label class="field"><span>止损价</span><input name="stop" type="number" step="any" value="3830"></label>
+              <label class="field"><span>目标价</span><input name="target" type="number" step="any" value="3730"></label>
+              <label class="field"><span>单笔风险预算 / %</span><input name="riskPct" type="number" step="any" value="0.5"></label>
+              <label class="field"><span>名义价值上限 / %权益</span><input name="capPct" type="number" step="any" value="100"></label>
+              <label class="field"><span>数量步长</span><input name="step" type="number" step="any" value="0.01"></label>
+              <label class="field"><span>单边总摩擦 / bp</span><input name="bp" type="number" step="any" value="8"></label>
+              <label class="field"><span>总持有成本 / bp</span><input name="carry" type="number" step="any" value="0"></label>
+              <label class="field"><span>止损额外不利跳空 / bp</span><input name="gap" type="number" step="any" value="50"></label>
+            </div>
+            <div class="actions-row"><button class="button primary" type="submit">计算场景</button><button class="button secondary" id="reset-risk" type="button">恢复练习示例</button></div>
+          </form>
+          <p id="risk-status" class="notice" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel result-panel" aria-labelledby="risk-summary-title">
+          <div class="panel-head"><div><p class="eyebrow warm">SCENARIO RESULT</p><h2 id="risk-summary-title">场景结果</h2></div></div>
+          <div id="risk-output" hidden>
+            <div class="result-major"><span>模拟数量</span><strong id="qty">—</strong><small id="notional">—</small></div>
+            <dl class="result-list">
+              <div><dt>止损情景亏损</dt><dd id="loss" class="negative">—</dd></div>
+              <div><dt>目标价净盈亏</dt><dd id="reward">—</dd></div>
+              <div><dt>净盈亏比</dt><dd id="rr">—</dd></div>
+              <div><dt>覆盖成本的平衡价</dt><dd id="break-even">—</dd></div>
+              <div><dt>压力情景亏损</dt><dd id="stress" class="negative">—</dd></div>
+            </dl>
+            <p id="risk-detail" class="notice warn"></p>
+          </div>
+          <p class="muted small">数量受计划风险和名义上限双重限制。资产跳空、强平和不可成交会拉大实际风险；各交易场所规则另核。</p>
+          <a href="./guide.html#risk" class="text-link">计算口径与实盘前核对</a>
+        </section>
+      </div>
+    </div>
+    <footer class="footer"><span>AI Trade · Research workspace</span><span>只有历史与模拟 · 不接交易账户、不发送订单</span></footer>
+  </main>
+</body>
+</html>
