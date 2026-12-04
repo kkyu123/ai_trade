@@ -6,6 +6,7 @@ export const amount = n => new Intl.NumberFormat('zh-CN',{maximumFractionDigits:
 export const percent = n => (n>1e-8?'+':'') + (Math.abs(n)<1e-8?0:n).toFixed(2) + '%';
 const dateOnly = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
 const dateLabel = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit'});
+const shortClock = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const withTime = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 export const dayText = t => dateOnly.format(t);
 export const timeText = t => withTime.format(t);
@@ -35,11 +36,12 @@ function frame(host,times,lo,hi,h,yText) {
       S('text',{x:right+8,y:yp+4,fill:palette.text,'font-size':11},yText(p)));
   }
   const ticks=Math.min(w<530?3:6,n);
+  const clockTicks=times.at(-1)-times[0] <= 3*86_400_000;
   for(let j=0;j<ticks;j++) {
     const i = Math.round(j*(n-1)/Math.max(1,ticks-1));
     const xp = i===0 ? left : i===n-1 ? right : x(i);
     svg.append(S('line',{x1:xp,y1:top,x2:xp,y2:bottom,stroke:palette.grid,'stroke-dasharray':'3 5'}),
-      S('text',{x:xp,y:bottom+21,fill:palette.text,'font-size':11,'text-anchor':i===0?'start':i===n-1?'end':'middle'},dateLabel.format(times[i])));
+      S('text',{x:xp,y:bottom+21,fill:palette.text,'font-size':11,'text-anchor':i===0?'start':i===n-1?'end':'middle'},(clockTicks?shortClock:dateLabel).format(times[i])));
   }
   return {svg,x,y,w,left,right,top,bottom,h};
 }

@@ -1,10 +1,15 @@
 import { importMarket, localBounds, MAX_BYTES, measureRisk, replay } from './engine.js';
 import { DEMOS } from './demo.js';
 import { amount, dayText, paintEquity, paintPrices, percent, price, timeText } from './chart.js';
+import { FEEDS, fetchOnline, HISTORY_REFRESH_MS, isQuoteStale, QUOTE_REFRESH_MS, refreshDue } from './feeds.js';
 
 const $ = id => document.getElementById(id);
 const txt = (id, value) => { $(id).textContent=value; };
 const formatIso = t => t===null ? '' : new Date(t).toISOString();
+const tickTime = new Intl.DateTimeFormat('zh-CN',{
+  timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',
+  hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',
+});
 const labels = { plain:'突破基线', weekly:'突破＋周线过滤', hold:'同期持有', cash:'同期空仓' };
 const dom = (tag,className,text) => {
   const node=document.createElement(tag);
@@ -38,8 +43,13 @@ function downloadCsv(name, rows) {
   setTimeout(()=>URL.revokeObjectURL(url),15_000);
 }
 
-let datasets=DEMOS;
-let selected=DEMOS[0];
+const ONLINE=Object.values(FEEDS).map(f=>({...f,bars:[],snapshotAt:null,
+  quote:{last:null,pending:false,error:'',data:null},
+  history:{last:null,pending:false,error:'',cached:false},
+}));
+const starter=[...ONLINE,...DEMOS];
+let datasets=starter;
+let selected=ONLINE[0];
 let range=90;
 let view='market';
 let result=null;
@@ -52,7 +62,7 @@ function updateDatasetSelect() {
   $('dataset').replaceChildren(...datasets.map(d=>{
     const parts=d.detail.split(':');
     const venue=parts.length>=4 ? parts.slice(1,3).join(' / ') : d.detail!==d.label?d.detail:'导入';
-    const opt=dom('option','',d.label+(d.kind==='demo'?' · 合成样本':' · '+venue+' · '+d.interval));
+    const opt=dom('option','',d.label+(d.kind==='demo'?' · 合成样本':d.kind==='online'?' · 自动行情':' · '+venue+' · '+d.interval));
     opt.value=d.id; opt.selected=d.id===selected.id;
     opt.title=d.detail;
     return opt;
@@ -62,35 +72,50 @@ function updateDatasetSelect() {
 function windowBars() { return range==='all' ? selected.bars : selected.bars.slice(-range); }
 function drawMarket() {
   const bars=windowBars(), first=bars[0], last=bars.at(-1);
-  const delta=100*(last.close/first.close-1);
-  let hi=-Infinity, lo=Infinity;
-  for(const b of bars) { hi=Math.max(hi,b.high); lo=Math.min(lo,b.low); }
-  txt('latest',price(last.close)); txt('latest-time',timeText(last.time)+' 开盘时刻 · 北京');
-  txt('change',percent(delta)); color($('change'),delta);
-  txt('extremes',price(hi)+' / '+price(lo)); txt('bar-count','图表范围内 '+bars.length+' 根');
-  txt('data-kind',selected.kind==='demo'?'合成样本':'导入 · 非实时');
+  txt('recent-title',selected.sampled?'最近采样棒':'最近 K 线');
+  txt('chart-quote-label',selected.sampled?'末段采样收价':'末根收盘');
+  txt('data-kind',selected.kind==='demo'?'合成样本':selected.kind==='online'?
+    (selected.sampled?'黄金采样':'已收盘日线'):'导入 · 非实时');
   $('data-kind').classList.toggle('imported',selected.kind!=='demo');
   txt('data-label',selected.label); txt('source',selected.source);
-  txt('coverage',dayText(selected.bars[0].time)+' 至 '+dayText(last.time));
   txt('interval',selected.interval+' · '+selected.bars.length+' 根');
   txt('group-name',selected.detail);
+  $('export-data').disabled=!last;
+  if(!last) {
+    txt('latest','—'); txt('latest-time','等待数据'); txt('change','—'); color($('change'),0);
+    txt('extremes','—'); txt('bar-count','暂无可用序列'); txt('coverage','—'); txt('chart-meta','北京时间（UTC+8）');
+    paintPrices($('price-chart'),[],$('cursor'));
+    const row=dom('tr'), cell=dom('td','muted','行情序列未到达；不会用合成数据补位。');
+    cell.colSpan=6; row.append(cell); $('recent').replaceChildren(row);
+    return;
+  }
+  const delta=100*(last.close/first.close-1);
+  const format=selected.kind==='online'?amount:price;
+  let hi=-Infinity, lo=Infinity;
+  for(const b of bars) { hi=Math.max(hi,b.high); lo=Math.min(lo,b.low); }
+  txt('latest',format(last.close)); txt('latest-time',timeText(last.time)+' 开盘时刻 · 北京');
+  txt('change',percent(delta)); color($('change'),delta);
+  txt('extremes',format(hi)+' / '+format(lo)); txt('bar-count','图表范围内 '+bars.length+' 根');
+  txt('coverage',dayText(selected.bars[0].time)+' 至 '+dayText(last.time));
   const kind=paintPrices($('price-chart'),bars,$('cursor'));
-  txt('chart-meta',kind+' · 报价单位随数据源 · 北京时间');
+  txt('chart-meta',(selected.sampled?'采样':'')+kind+' · '+(selected.unit??'报价单位随数据源')+' · 北京时间');
   $('recent').replaceChildren(...selected.bars.slice(-6).reverse().map(b=>tr([
     timeText(b.time),price(b.open),price(b.high),price(b.low),price(b.close),b.volume===null?'—':amount(b.volume),
   ])));
 }
 
-function resetReplayDates() {
+function resetReplayDates(preserve=false) {
   const bars=selected.bars;
-  const first=dayText(bars[0].time), last=dayText(bars.at(-1).time);
-  const use=dayText(bars[Math.max(0,bars.length-245)].time);
+  const first=bars.length?dayText(bars[0].time):'', last=bars.length?dayText(bars.at(-1).time):'';
+  const use=bars.length?dayText(bars[Math.max(0,bars.length-245)].time):'';
   for(const key of ['from','to']) {
     const el=formField(replayForm,key);
-    el.min=first; el.max=last; el.value=key==='from'?use:last;
+    el.min=first; el.max=last;
+    if(!preserve || !el.value) el.value=key==='from'?use:last;
   }
   formField(replayForm,'week').disabled=selected.interval!=='1d';
-  formField(replayForm,'dropLast').checked=selected.kind==='imported';
+  if(!preserve) formField(replayForm,'dropLast').checked=selected.kind==='imported';
+  $('run-replay').disabled=bars.length<3;
 }
 function clearReplay(message) {
   result=null;
@@ -100,8 +125,62 @@ function clearReplay(message) {
 function setDataset(d) {
   selected=d;
   resetReplayDates();
-  clearReplay('当前数据集已更换；请用新数据运行回放。');
+  clearReplay(d.bars.length?'当前数据集已更换；请用新数据运行回放。':'等待自动图表数据。');
   if(view==='market') drawMarket();
+  updateOnline();
+}
+
+function renderOnline() {
+  const d=selected;
+  $('online-panel').hidden=d.kind!=='online';
+  if(d.kind!=='online') return;
+  const quote=d.quote.data, stale=isQuoteStale(quote), info=$('live-status');
+  txt('live-heading',d.label+' 在线参考价');
+  txt('live-price',quote ? amount(quote.price) : '—');
+  txt('live-unit',d.unit);
+  txt('live-source',d.quoteBy); $('live-source').href=d.quoteDocs;
+  txt('live-time',quote ? '源时间：'+tickTime.format(quote.time)+'（北京）' : '尚未取得有效报价');
+  info.className='pill '+(d.quote.error?'issue':quote&&!stale?'fresh':'stale');
+  info.textContent=d.quote.error ? (quote?'更新失败 · 保留上次':'报价请求失败') :
+    quote ? (stale?'报价较旧':'已取得参考价') : '正在取价';
+  info.title=d.quote.error || (quote&&stale?'源时间超过 3 分钟或与本机时钟不一致；休市或数据延迟时也可能出现。':'');
+  const last=d.bars.at(-1);
+  txt('history-state',d.history.error
+    ? (last?'图表更新失败 · 保留上一次序列':'暂未取得图表数据')+'。'+d.history.error
+    : last ? (d.sampled?'黄金 30 分钟采样':'BTC 已收盘日线')+' · '+d.bars.length+' 根'+(d.history.cached?' · 源返回缓存':'')
+    : '正在拉取图表数据…');
+}
+
+function launchPoll(d,part,now) {
+  const slot=d[part], interval=part==='quote'?QUOTE_REFRESH_MS:HISTORY_REFRESH_MS;
+  if(slot.pending || !refreshDue(slot.last,interval,now)) return false;
+  slot.last=now; slot.pending=true;
+  void fetchOnline(d.id,part).then(next=>{
+    if(part==='quote') {
+      if(slot.data && next.time<slot.data.time) throw new Error('源返回较早的报价。');
+      slot.data=next;
+    } else {
+      if(d.bars.length && next.bars.at(-1).time<d.bars.at(-1).time) throw new Error('源返回较早的序列。');
+      const firstLoad=!d.bars.length;
+      d.bars=next.bars; d.snapshotAt=Date.now(); d.history.cached=next.cached;
+      if(d===selected) {
+        resetReplayDates(true);
+        if(firstLoad && !result) putNotice('replay-status',d.sampled?'黄金采样序列已取得，可运行回放。':'已取得收盘日线，可运行回放。');
+        if(view==='market') drawMarket();
+      }
+    }
+    slot.error='';
+  }).catch(e=>{ slot.error=e.name==='TimeoutError'?'行情请求超时。':e.message==='Failed to fetch'?'网络请求失败。':e.message; })
+    .finally(()=>{slot.pending=false;if(d===selected) renderOnline();});
+  return true;
+}
+
+function updateOnline() {
+  renderOnline();
+  if(selected.kind!=='online'||document.visibilityState==='hidden') return false;
+  const now=Date.now();
+  const quote=launchPoll(selected,'quote',now), history=launchPoll(selected,'history',now);
+  return quote||history;
 }
 
 function renderTradeTable() {
@@ -121,7 +200,9 @@ function renderTradeTable() {
 }
 function renderReplay() {
   $('replay-output').hidden=false; $('replay-trades').hidden=false;
-  txt('tested-window',selected.label+' · '+(selected.kind==='demo'?'合成样本':'本地导入')+' · '+dayText(result.first)+' 至 '+dayText(result.last)+'（北京）');
+  const source=selected.kind==='demo'?'合成样本':selected.kind==='imported'?'本地导入':selected.sampled?'黄金分时采样':'交易所收盘日线';
+  txt('tested-window',selected.label+' · '+source+' · '+dayText(result.first)+' 至 '+dayText(result.last)+'（北京）'+
+    (selected.snapshotAt?' · 取数快照 '+timeText(selected.snapshotAt):''));
   $('equity-legend').replaceChildren(...result.variants.map(v=>dom('span','legend-dot '+v.mode,labels[v.mode])));
   paintEquity($('equity-chart'),result.variants);
   $('comparison').replaceChildren(...result.variants.map(v=>tr([
@@ -142,10 +223,12 @@ function calculateReplay() {
     result=replay(selected.bars,{...config,start,end,daily:selected.interval==='1d',
       delay:Number(f(replayForm,'delay').value),dropLast:f(replayForm,'dropLast').checked});
     renderReplay();
-    const info=result.daily
+    const info=selected.sampled
+      ? '回放完成。黄金为 30 分钟采样，开高低收仅来自取样点，不代表原始成交或完整波动。'
+      : result.daily
       ? (result.weeklyReady ? '回放完成。比较时同时看暴露根数、回撤与摩擦。' : '回放完成。周线版略去：窗口前及窗口内的完整 UTC 周线预热不足。')
       : '回放完成。当前不是日线数据，只比较突破基线、持有与空仓。';
-    putNotice('replay-status',info,result.weeklyReady?'':'warn');
+    putNotice('replay-status',info,selected.sampled||!result.weeklyReady?'warn':'');
   } catch (e) {
     clearReplay('');
     putNotice('replay-status',e.message,'error');
@@ -187,6 +270,7 @@ function showView(route=location.hash.slice(1)) {
     else if (result) paintEquity($('equity-chart'),result.variants);
   }
   if(view==='risk' && firstRisk) { firstRisk=false; calculateRisk(); }
+  renderOnline();
 }
 
 $('import').addEventListener('click',()=>$('file').click());
@@ -200,7 +284,7 @@ $('file').addEventListener('change',async()=>{
     try { raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()); }
     catch { throw new Error('请选择 UTF-8 编码的 CSV、TSV 或 JSON 文件。'); }
     const imports=importMarket(raw,file.name);
-    datasets=[...DEMOS,...imports];setDataset(imports[0]);updateDatasetSelect();
+    datasets=[...starter,...imports];setDataset(imports[0]);updateDatasetSelect();
     putNotice('file-status','已在此标签页读取 '+imports.length+' 组本地数据；未上传。刷新后可重新导入。');
   } catch(e) { putNotice('file-status',e.message,'error'); }
   finally { $('import').disabled=false; }
@@ -209,7 +293,7 @@ $('dataset').addEventListener('change',()=>{
   const d=datasets.find(d=>d.id===$('dataset').value);
   if(!d) return;
   setDataset(d);
-  putNotice('file-status',d.kind==='demo'
+  putNotice('file-status',d.kind==='online' ? '自动行情无需文件；展示来源时间。导入仍可用于自己的历史数据。' : d.kind==='demo'
     ? '内置合成样本不是实时价格。支持 CSV、TSV、JSON；文件不上传。'
     : '当前为本地导入行情，并非实时；区分标的、场所和合约类型。');
 });
@@ -220,7 +304,9 @@ for(const b of document.querySelectorAll('[data-range]')) {
     drawMarket();
   });
 }
-$('export-data').addEventListener('click',()=>downloadCsv('ai-trade-ohlc.csv',[
+$('export-data').addEventListener('click',()=>downloadCsv('ai-trade-'+(
+  selected.id==='gold-auto'?'xau-sampled-30m':selected.id==='btc-auto'?'btcusdt-closed-1d':selected.id
+)+'.csv',[
   ['time','open','high','low','close','volume'],...selected.bars.map(v=>[formatIso(v.time),v.open,v.high,v.low,v.close,v.volume]),
 ]));
 replayForm.addEventListener('submit',e=>{e.preventDefault();calculateReplay();});
@@ -229,7 +315,7 @@ $('trade-mode').addEventListener('change',renderTradeTable);
 $('export-trades').addEventListener('click',()=>{
   const chosen=result?.variants.find(v=>v.mode===$('trade-mode').value);
   if(!chosen) return;
-  downloadCsv('ai-trade-replay-'+chosen.mode+'.csv',[
+  downloadCsv('ai-trade-replay-'+selected.id+'-'+chosen.mode+'.csv',[
     ['entry_bar_utc','entry_reference','entry_signal_bar_utc','exit_bar_utc','exit_reference','exit_signal_bar_utc','size','entry_cost','exit_cost','net','reason'],
     ...chosen.trades.map(x=>[formatIso(x.entryTime),x.entryRef,formatIso(x.entrySignalTime),formatIso(x.exitTime),
       x.exitRef,formatIso(x.exitSignalTime),x.size,x.openCost,x.closeCost,x.net,x.reason]),
@@ -260,3 +346,11 @@ window.addEventListener('resize',()=>{
 updateDatasetSelect();
 resetReplayDates();
 showView();
+$('refresh-data').addEventListener('click',()=>{
+  if(!updateOnline() && selected.kind==='online') {
+    putNotice('file-status','当前在自动检查间隔内：参考价约 30 秒，图表约 5 分钟。');
+  }
+});
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') updateOnline(); });
+setInterval(updateOnline,5000);
+updateOnline();

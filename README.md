@@ -4,12 +4,14 @@
 
 [在线交易研究台](https://kkyu-ai-trade.courageousflair7.chatgpt.site/) · [在线使用手册](https://kkyu-ai-trade.courageousflair7.chatgpt.site/guide.html)（使用创建站点的 ChatGPT 账号访问）。
 
-- **行情总览**：K 线、可选显示范围、单根 OHLC、来源和覆盖范围；全量 CSV 导出。
+- **行情总览**：默认自动取 XAU/USD 及可切换的 BTC/USDT 参考价；约 30 秒轮询，时间与过期状态可见。图表、逐根 OHLC 与 CSV 导出。
 - **策略回放**：突破基线、完整周线过滤（仅日线）、同期持有、空仓；可调时间窗、成本和成交延迟，导出模拟成交。
 - **风险测算**：线性标的多空情景、费用、名义上限、数量步长、净 R 和跳空压力。
 - **详细手册**：[dist/guide.html](dist/guide.html)，启动后也可从顶部「使用手册」打开。
 
-内置价格是合成样本。真实历史行情请导入你有权使用的本地 CSV / TSV / JSON，也支持 Trader-Archives 的多标的 K 线格式。文件在当前标签页计算，不同步、不联网下单，网站不托管用户导入的数据或账户凭据。
+自动行情无需 API Key：[Gold API](https://gold-api.com/docs) 提供金价参考，[XAUS](https://xaus.com/api/) 提供分时采样，[Binance](https://developers.binance.com/en/docs/products/spot/faqs/market_data_only) 提供 BTC/USDT 公开成交参考和已收盘日线。黄金在线图表聚合 30 分钟采样，不等于券商原始 K 线。行情在页签可见时请求，更新失败不以演示数据代替。
+
+仍可切换到明确标识的合成样本，或导入有权使用的 CSV / TSV / JSON（含 Trader-Archives 多标的 K 线格式）。文件只在标签页处理，不同步，不发送真实订单。
 
 ## 本地启动
 
@@ -28,6 +30,7 @@ npm test
 | `dist/index.html` | 行情、回放与风险测算 |
 | `dist/engine.js` | 导入、回放和风险计算 |
 | `dist/chart.js` | 不依赖第三方运行时的 SVG 图表 |
+| `dist/feeds.js` | 指定公开行情源、取数间隔、解析和新鲜度检查 |
 | `dist/guide.html` | 联机和本地均可阅读的使用手册 |
 | `tests/` | 导入、时序、成交与账户计算的可重复验证 |
 

@@ -9,7 +9,10 @@ test('静态入口、手册目录和资源路径在项目子路径部署下闭�
   for (const page of ['index.html','guide.html']) {
     const url = new URL(page,root);
     const html = read(url);
-    assert.match(html, /connect-src 'none'/u);
+    const policy=html.match(/\bconnect-src ([^"]+)"/u)?.[1];
+    assert.equal(policy,page==='index.html'
+      ? 'https://api.gold-api.com https://xaus.com https://data-api.binance.vision'
+      : "'none'");
     for (const [,key,href] of html.matchAll(/\b(href|src)="([^"]+)"/gu)) {
       if (/^https:\/\//u.test(href)) {
         assert.equal(key,'href','静态页允许外部参考链接，不加载外部脚本或图片。');

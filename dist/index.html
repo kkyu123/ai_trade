@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1420">
-  <meta name="description" content="AI Trade 交易研究台：查看历史行情、回放固定规则，演练交易风险。">
+  <meta name="description" content="AI Trade 交易研究台：自动查看公开参考行情、回放固定规则，演练交易风险。">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.gold-api.com https://xaus.com https://data-api.binance.vision">
   <title>AI Trade · 交易研究台</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./theme.css">
@@ -35,11 +35,13 @@
       <div>
         <p class="eyebrow">MARKET RESEARCH</p>
         <h1 id="workspace-title">交易研究工作台</h1>
-        <p class="muted lead">看历史结构，比较规则收益，先算成本与损失。</p>
+        <p class="muted lead">自动看行情，比较规则收益，先算成本与损失。</p>
       </div>
       <div class="import-tools">
         <label class="compact-label" for="dataset">当前数据集</label>
         <select id="dataset" aria-label="当前数据集">
+          <option value="gold-auto">XAU/USD · 自动行情</option>
+          <option value="btc-auto">BTC/USDT · 自动行情</option>
           <option value="xau-demo">XAU/USD · 合成样本</option>
           <option value="btc-demo">BTC/USDT · 合成样本</option>
         </select>
@@ -47,11 +49,27 @@
         <button class="button primary" id="import" type="button">导入行情</button>
       </div>
     </section>
-    <p id="file-status" class="file-status muted" role="status" aria-live="polite">内置合成样本不是实时价格。支持 CSV、TSV、JSON；文件不上传。</p>
+    <p id="file-status" class="file-status muted" role="status" aria-live="polite">自动行情无需文件。也可导入本地 CSV、TSV、JSON，文件不上传。</p>
+    <section class="panel live-strip" id="online-panel" aria-labelledby="live-heading">
+      <div class="live-main">
+        <p class="eyebrow subdued">ONLINE REFERENCE</p>
+        <h2 id="live-heading">XAU/USD 在线参考价</h2>
+        <p class="live-number"><strong id="live-price">—</strong> <span id="live-unit">USD/盎司</span></p>
+      </div>
+      <div class="live-info">
+        <p id="live-time">等待供应商更新时间</p>
+        <p class="muted"><a id="live-source" href="https://gold-api.com/docs" target="_blank" rel="noopener noreferrer">Gold API</a> · 页面可见时约 30 秒检查一次</p>
+        <p id="history-state" class="muted">正在拉取图表数据…</p>
+      </div>
+      <div class="live-actions">
+        <span class="pill" id="live-status" role="status">正在取价</span>
+        <button id="refresh-data" class="button secondary sm" type="button">检查更新</button>
+      </div>
+    </section>
     <div id="market" class="view" aria-label="行情总览">
       <section class="stats" aria-label="当前可见区间统计">
         <article class="stat">
-          <p>末根收盘 <span class="pill" id="data-kind">合成样本</span></p>
+          <p><span id="chart-quote-label">末段采样收价</span> <span class="pill" id="data-kind">黄金采样</span></p>
           <strong id="latest">—</strong><small id="latest-time">—</small>
         </article>
         <article class="stat">
@@ -89,7 +107,7 @@
               <div><dt>主要间隔</dt><dd id="interval">—</dd></div>
               <div><dt>文件分组</dt><dd id="group-name">—</dd></div>
             </dl>
-            <a href="./guide.html#import" class="text-link">查看导入格式</a>
+            <a href="./guide.html#online" class="text-link">查看行情源说明</a>
           </section>
           <section class="panel archive-panel" aria-labelledby="archive-title">
             <p class="eyebrow warm">RESEARCH NOTE</p>
@@ -116,7 +134,7 @@
       <section class="panel">
         <div class="panel-head">
           <div><p class="eyebrow subdued">STRATEGY REPLAY</p><h2 id="replay-title">固定规则回放</h2>
-          <p class="muted">只模拟做多与空仓；信号用已结束 K 线，下一根或下两根开盘作成交参考。对照持有和空仓。</p></div>
+          <p class="muted">只模拟做多与空仓；使用已闭合数据。黄金自动模式为分时采样回放，不假设它是券商原始 K 线。</p></div>
         </div>
         <form id="replay-form" novalidate>
           <div class="form-grid">
@@ -130,7 +148,7 @@
             <label class="field"><span>信号后第几根开盘</span><select name="delay"><option value="1">第 1 根</option><option value="2">第 2 根</option></select></label>
             <label class="checkbox field check-field"><input type="checkbox" name="dropLast"><span>排除数据末根（可能未收盘）</span></label>
           </div>
-          <div class="actions-row"><button class="button primary" type="submit">运行回放</button><p class="muted">1 bp = 0.01%。各版本窗口相同，期末统一结算。</p></div>
+          <div class="actions-row"><button class="button primary" id="run-replay" type="submit">运行回放</button><p class="muted">1 bp = 0.01%。各版本窗口相同，期末统一结算。</p></div>
         </form>
         <p id="replay-status" class="notice" role="status" aria-live="polite"></p>
       </section>
@@ -199,7 +217,7 @@
         </section>
       </div>
     </div>
-    <footer class="footer"><span>AI Trade · Research workspace</span><span>只有历史与模拟 · 不接交易账户、不发送订单</span></footer>
+    <footer class="footer"><span>AI Trade · Research workspace</span><span>公开参考行情与模拟 · 不接交易账户、不发送订单</span></footer>
   </main>
 </body>
 </html>
