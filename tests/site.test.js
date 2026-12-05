@@ -9,10 +9,15 @@ test('静态入口、手册目录和资源路径在项目子路径部署下闭�
   for (const page of ['index.html','guide.html']) {
     const url = new URL(page,root);
     const html = read(url);
-    const policy=html.match(/\bconnect-src ([^"]+)"/u)?.[1];
+    const policy=html.match(/\bconnect-src ([^";]+)/u)?.[1];
     assert.equal(policy,page==='index.html'
-      ? 'https://api.gold-api.com https://xaus.com https://data-api.binance.vision'
+      ? 'https://api.gold-api.com https://xaus.com https://data-api.binance.vision https://fapi.binance.com'
       : "'none'");
+    if(page==='index.html') {
+      assert.match(html,/frame-src https:\/\/www\.tradingview-widget\.com"/u);
+      assert.match(html,/<option value="gold-perp">/u);
+      assert.match(html,/<iframe id="equity-quotes"/u);
+    }
     for (const [,key,href] of html.matchAll(/\b(href|src)="([^"]+)"/gu)) {
       if (/^https:\/\//u.test(href)) {
         assert.equal(key,'href','静态页允许外部参考链接，不加载外部脚本或图片。');

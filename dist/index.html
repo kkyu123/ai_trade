@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1420">
-  <meta name="description" content="AI Trade 交易研究台：自动查看公开参考行情、回放固定规则，演练交易风险。">
+  <meta name="description" content="AI Trade 交易研究台：XAUUSDT 永续与 AI 龙头股，查看小时异动、回放与风险测算。">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.gold-api.com https://xaus.com https://data-api.binance.vision">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.gold-api.com https://xaus.com https://data-api.binance.vision https://fapi.binance.com; frame-src https://www.tradingview-widget.com">
   <title>AI Trade · 交易研究台</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./theme.css">
@@ -35,12 +35,13 @@
       <div>
         <p class="eyebrow">MARKET RESEARCH</p>
         <h1 id="workspace-title">交易研究工作台</h1>
-        <p class="muted lead">自动看行情，比较规则收益，先算成本与损失。</p>
+        <p class="muted lead">主看黄金永续与 AI 龙头股，先确认异动，再做交易计划。</p>
       </div>
       <div class="import-tools">
         <label class="compact-label" for="dataset">当前数据集</label>
         <select id="dataset" aria-label="当前数据集">
-          <option value="gold-auto">XAU/USD · 自动行情</option>
+          <option value="gold-perp">XAUUSDT 永续 · 自动行情</option>
+          <option value="gold-auto">XAU/USD 现货参考 · 自动行情</option>
           <option value="btc-auto">BTC/USDT · 自动行情</option>
           <option value="xau-demo">XAU/USD · 合成样本</option>
           <option value="btc-demo">BTC/USDT · 合成样本</option>
@@ -53,13 +54,14 @@
     <section class="panel live-strip" id="online-panel" aria-labelledby="live-heading">
       <div class="live-main">
         <p class="eyebrow subdued">ONLINE REFERENCE</p>
-        <h2 id="live-heading">XAU/USD 在线参考价</h2>
-        <p class="live-number"><strong id="live-price">—</strong> <span id="live-unit">USD/盎司</span></p>
+        <h2 id="live-heading">XAUUSDT 永续 · 标记价</h2>
+        <p class="live-number"><strong id="live-price">—</strong> <span id="live-unit">USDT</span></p>
       </div>
       <div class="live-info">
         <p id="live-time">等待供应商更新时间</p>
-        <p class="muted"><a id="live-source" href="https://gold-api.com/docs" target="_blank" rel="noopener noreferrer">Gold API</a> · 页面可见时约 30 秒检查一次</p>
+        <p class="muted"><a id="live-source" href="https://www.binance.com/en/futures/XAUUSDT" target="_blank" rel="noopener noreferrer">Binance Futures</a> · 页面可见时约 30 秒检查一次</p>
         <p id="history-state" class="muted">正在拉取图表数据…</p>
+        <p id="perp-quote-detail" class="muted" hidden></p>
       </div>
       <div class="live-actions">
         <span class="pill" id="live-status" role="status">正在取价</span>
@@ -67,9 +69,22 @@
       </div>
     </section>
     <div id="market" class="view" aria-label="行情总览">
+      <section class="panel hour-panel" id="gold-hour-panel" aria-labelledby="gold-hour-title">
+        <div class="panel-head wrap">
+          <div><p class="eyebrow subdued">XAUUSDT PERPETUAL</p><h2 id="gold-hour-title">黄金永续 · 小时异动</h2></div>
+          <span id="gold-hour-badge" class="pill stale" role="status">等待收盘数据</span>
+        </div>
+        <dl class="hour-metrics">
+          <div><dt>收盘对上根</dt><dd id="gold-hour-move">—</dd></div>
+          <div><dt>主动买量占比</dt><dd id="gold-hour-buys">—</dd></div>
+          <div><dt>前 24 小时高 / 低</dt><dd id="gold-hour-levels">—</dd></div>
+        </dl>
+        <p id="gold-hour-action" class="muted hour-action">只使用已收盘的小时线。未取得最新时段前，不判断多空。</p>
+        <p id="gold-hour-time" class="muted small">显示北京时间；周末永续与现货分开看。</p>
+      </section>
       <section class="stats" aria-label="当前可见区间统计">
         <article class="stat">
-          <p><span id="chart-quote-label">末段采样收价</span> <span class="pill" id="data-kind">黄金采样</span></p>
+          <p><span id="chart-quote-label">末根收盘</span> <span class="pill" id="data-kind">永续小时线</span></p>
           <strong id="latest">—</strong><small id="latest-time">—</small>
         </article>
         <article class="stat">
@@ -100,7 +115,7 @@
           <section class="panel dataset-panel" aria-labelledby="about-data">
             <div class="eyebrow subdued">DATA SOURCE</div>
             <h2 id="about-data">本次数据</h2>
-            <p id="data-label" class="dataset-name">XAU/USD</p>
+            <p id="data-label" class="dataset-name">XAUUSDT 永续</p>
             <dl class="meta-list">
               <div><dt>来源</dt><dd id="source">—</dd></div>
               <div><dt>时间范围</dt><dd id="coverage">—</dd></div>
@@ -122,6 +137,21 @@
           </section>
         </aside>
       </div>
+      <section class="panel ai-panel" id="ai-watch" aria-labelledby="ai-title">
+        <div class="panel-head wrap">
+          <div><p class="eyebrow subdued">AI EQUITIES</p><h2 id="ai-title">AI 龙头股看板</h2>
+          <p class="muted">英伟达、AMD、博通、Alphabet；用 SOXX 对照半导体板块。</p></div>
+          <a class="text-link" href="./guide.html#alerts">查看异动与新闻规则</a>
+        </div>
+        <iframe id="equity-quotes" class="equity-quotes" title="TradingView AI 龙头股与半导体 ETF 行情"
+          loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <p class="muted small">行情由 TradingView 提供，按交易所和供应商口径可能延迟。报价不动时先核对交易时段；此区与币安永续不是同一数据源。</p>
+        <p class="small"><a href="https://www.tradingview.com/symbols/NASDAQ-NVDA/" target="_blank" rel="noopener noreferrer">NVDA</a> ·
+          <a href="https://www.tradingview.com/symbols/NASDAQ-AMD/" target="_blank" rel="noopener noreferrer">AMD</a> ·
+          <a href="https://www.tradingview.com/symbols/NASDAQ-AVGO/" target="_blank" rel="noopener noreferrer">AVGO</a> ·
+          <a href="https://www.tradingview.com/symbols/NASDAQ-GOOGL/" target="_blank" rel="noopener noreferrer">GOOGL</a> ·
+          <a href="https://www.tradingview.com/symbols/NASDAQ-SOXX/" target="_blank" rel="noopener noreferrer">SOXX</a></p>
+      </section>
       <section class="panel recent-panel" aria-labelledby="recent-title">
         <div class="panel-head"><div><h2 id="recent-title">最近 K 线</h2><p class="muted">末六根 · 按北京时间展示开盘时刻</p></div></div>
         <div class="table-scroll"><table>
@@ -134,7 +164,7 @@
       <section class="panel">
         <div class="panel-head">
           <div><p class="eyebrow subdued">STRATEGY REPLAY</p><h2 id="replay-title">固定规则回放</h2>
-          <p class="muted">只模拟做多与空仓；使用已闭合数据。黄金自动模式为分时采样回放，不假设它是券商原始 K 线。</p></div>
+          <p class="muted">只模拟做多与空仓。永续用已收盘成交 K 线，现货黄金用采样棒；永续资金费没有逐时重放。</p></div>
         </div>
         <form id="replay-form" novalidate>
           <div class="form-grid">

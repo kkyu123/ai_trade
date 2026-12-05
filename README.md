@@ -4,12 +4,13 @@
 
 [在线交易研究台](https://kkyu-ai-trade.courageousflair7.chatgpt.site/) · [在线使用手册](https://kkyu-ai-trade.courageousflair7.chatgpt.site/guide.html)（使用创建站点的 ChatGPT 账号访问）。
 
-- **行情总览**：默认自动取 XAU/USD 及可切换的 BTC/USDT 参考价；约 30 秒轮询，时间与过期状态可见。图表、逐根 OHLC 与 CSV 导出。
+- **行情总览**：默认自动取币安 XAUUSDT 永续标记价、指数、资金费和已收盘小时成交线；XAU/USD 与 BTC/USDT 留作对照。可见时标记价约 30 秒检查，K 线约 5 分钟检查，显示数据源时间与过期状态。
+- **小时异动与 AI 龙头**：XAUUSDT 收盘绝对涨跌 ≥ 1% 或突破前 24 小时区间才标记异动；展示主动买量占比。TradingView 看板追踪 NVDA、AMD、AVGO、GOOGL 和半导体板块基准 SOXX。
 - **策略回放**：突破基线、完整周线过滤（仅日线）、同期持有、空仓；可调时间窗、成本和成交延迟，导出模拟成交。
 - **风险测算**：线性标的多空情景、费用、名义上限、数量步长、净 R 和跳空压力。
 - **详细手册**：[dist/guide.html](dist/guide.html)，启动后也可从顶部「使用手册」打开。
 
-自动行情无需 API Key：[Gold API](https://gold-api.com/docs) 提供金价参考，[XAUS](https://xaus.com/api/) 提供分时采样，[Binance](https://developers.binance.com/en/docs/products/spot/faqs/market_data_only) 提供 BTC/USDT 公开成交参考和已收盘日线。黄金在线图表聚合 30 分钟采样，不等于券商原始 K 线。行情在页签可见时请求，更新失败不以演示数据代替。
+自动行情无需 API Key。币安 XAUUSDT 永续的交易 K 线与标记价分开显示；[Gold API](https://gold-api.com/docs) 与 [XAUS](https://xaus.com/api/) 提供的 XAU/USD 分时采样不是永续成交。网页自有报价在页签可见时请求，更新失败不以演示数据代替。
 
 仍可切换到明确标识的合成样本，或导入有权使用的 CSV / TSV / JSON（含 Trader-Archives 多标的 K 线格式）。文件只在标签页处理，不同步，不发送真实订单。
 
@@ -25,12 +26,16 @@ npm start
 npm test
 ```
 
+Windows PowerShell 7 与 Node.js 22+ 上可手动运行 `npm run monitor`，返回固定标的的带时间行情与异常候选。美股用 Yahoo Finance 参考报价和常规盘 5 分钟线；小时绝对涨跌 ≥ 2% 或日变动 ≥ 4% 才列候选。收盘后的旧报价不会反复触发。后台提醒由启用的 Codex 任务处理，网页不独立发送通知。
+
 | 路径 | 用途 |
 |---|---|
 | `dist/index.html` | 行情、回放与风险测算 |
 | `dist/engine.js` | 导入、回放和风险计算 |
 | `dist/chart.js` | 不依赖第三方运行时的 SVG 图表 |
 | `dist/feeds.js` | 指定公开行情源、取数间隔、解析和新鲜度检查 |
+| `dist/market-watch.js` | 黄金小时与美股异动规则；AI 看板的固定股票清单 |
+| `scripts/market-scan.ps1` | 手动或定时采集的只读行情检查 |
 | `dist/guide.html` | 联机和本地均可阅读的使用手册 |
 | `tests/` | 导入、时序、成交与账户计算的可重复验证 |
 

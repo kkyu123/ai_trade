@@ -25,7 +25,7 @@
   </header>
   <main class="shell manual-shell" id="manual">
     <header class="manual-head">
-      <p class="eyebrow">USER GUIDE · V1.1</p>
+      <p class="eyebrow">USER GUIDE · V1.2</p>
       <h1>交易研究台使用手册</h1>
       <p class="lead muted">从导入报价、验证规则，到在交易平台外做独立决策。</p>
     </header>
@@ -33,7 +33,7 @@
       <aside class="panel contents" aria-label="手册目录">
         <h2>目录</h2>
         <nav>
-          <a href="#start">第一次使用</a><a href="#online">自动行情</a><a href="#import">行情文件格式</a>
+          <a href="#start">第一次使用</a><a href="#online">自动行情</a><a href="#alerts">异动与新闻规则</a><a href="#import">行情文件格式</a>
           <a href="#market">读图与数据核对</a><a href="#replay">策略回放</a>
           <a href="#risk">单笔风险测算</a><a href="#study">原项目与黄金案例</a>
           <a href="#checklist">转到交易平台前</a><a href="#support">排错与本地运行</a>
@@ -43,7 +43,7 @@
         <section id="start" class="panel">
           <h2>第一次使用</h2>
           <ol>
-            <li>打开 <a href="./index.html#market">行情总览</a>。默认会取 XAU/USD 参考行情，不需要先导入文件。也可切换 BTC/USDT 自动行情；要熟悉回放，再选一个明确标为「合成样本」的数据集。</li>
+            <li>打开 <a href="./index.html#market">行情总览</a>。默认取币安 XAUUSDT 永续，不用先导入文件。XAU/USD 与 BTC/USDT 留作对照；AI 龙头股在同页单独展示。</li>
             <li>选「90 根」观察走势，移动指针或聚焦图表后按左右键，看指定 K 线的开高低收。「下载当前行情 CSV」导出<strong>当前数据集全部 K 线</strong>，不受图表显示范围限制。</li>
             <li>进 <a href="./index.html#replay">策略回放</a>，用默认参数跑一次；再只把单边总摩擦从 10 bp 改为 20 bp，重跑对比净收益、回撤和交易笔数。</li>
             <li>进 <a href="./index.html#risk">风险测算</a>，先复算预填的做空例子，再填自己的<strong>模拟</strong>价格。页面独立计算，不把图表报价自动带入订单。</li>
@@ -54,13 +54,25 @@
         <section id="online" class="panel">
           <h2>自动行情：先看报价时间，再看图表</h2>
           <ul>
+            <li><strong>XAUUSDT 永续：</strong>使用<a href="https://www.binance.com/en/futures/XAUUSDT">币安 USDⓈ-M 黄金永续</a>。上方显示标记价、指数和最新资金费率；图表使用不同口径的已收盘 1 小时成交 K 线。未收盘 K 线不参与回放或异动。主动买量占比 = 主动买入成交量 ÷ 总成交量，不是买单挂单占比。周末永续仍交易，别把永续变化当作现货突破。</li>
             <li><strong>XAU/USD：</strong>上方参考价来自 <a href="https://gold-api.com/docs">Gold API</a>，单位为美元/金衡盎司。下方图表独立取 <a href="https://xaus.com/api/">XAUS 近 48 小时分时采样</a>，仅将覆盖充分的已结束 30 分钟区间聚合为采样棒。取样点的首、最高、最低、末价不等同于券商原始 K 线；缺口不补，采样回放不用于验证真实成交。</li>
             <li><strong>BTC/USDT：</strong>参考价为 <a href="https://developers.binance.com/en/docs/products/spot/faqs/market_data_only">Binance 现货公开接口</a>返回的最近成交，图表取其已收盘日线，尚未收盘的当日 K 线不纳入回放。日线收盘价与新成交价本来就可能不同。</li>
-            <li><strong>刷新：</strong>页面可见时约每 30 秒检查参考价、每 5 分钟检查图表。切到后台或关闭页签后停止发起新请求；回到前台按频率继续。「检查更新」也遵守相同间隔，避免重复请求。</li>
+            <li><strong>AI 龙头股：</strong>独立的 <a href="https://www.tradingview.com/widget/">TradingView 行情</a>覆盖 NVDA、AMD、AVGO、GOOGL，SOXX 只作板块对照。延迟、市场时段与价格口径以供应商为准；看板未加载时可点单个代码打开行情。此区不自动把股票价格送入风险测算或模拟订单。</li>
+            <li><strong>刷新：</strong>自有行情区在页面可见时约每 30 秒检查标记价或参考价、每 5 分钟检查图表。切到后台或关闭页签后停止发起新请求；回到前台按频率继续。「检查更新」也遵守相同间隔。</li>
             <li><strong>状态：</strong>页面显示来源时刻（北京时间），不是网站加载时刻。报价超过 3 分钟会标为「报价较旧」；接口失败时保留最后一笔已知数据并提示，不切到假数据。源时间的新旧不代表交易市场是否开市。</li>
             <li><strong>回放：</strong>点击「运行回放」取当时的序列。后续行情刷新不会重写已显示的回放，窗口旁标注取数快照时间。黄金完整历史、自己的经纪商交易口径或自选周期仍可通过文件导入。</li>
           </ul>
           <p class="notice warn">在线参考价不是券商可成交的买卖报价。真实交易前始终以实际交易平台的盘口、产品规格及费用核对。</p>
+        </section>
+        <section id="alerts" class="panel">
+          <h2>异动与新闻规则</h2>
+          <ul>
+            <li><strong>黄金永续：</strong>最新已收盘小时相对上一根绝对涨跌达到 1%，或收盘突破之前连续 24 根小时线的高低区间，列为异动。缺少本小时已闭合数据不出信号。放量、买量偏多或盘中刺破，只做观察。</li>
+            <li><strong>AI 龙头：</strong>常规盘同日连续的 5 分钟 K 线计算最近一小时；绝对涨跌达到 2%，或常规交易日相对前收绝对涨跌达到 4%，列为异动。刚收盘可核对完整收盘，周末不把旧收盘当新异动。对照 SOXX 判断个股还是板块变化。</li>
+            <li><strong>重大新闻：</strong>优先核对美联储、美国劳工统计局、SEC 及公司投资者关系的公告时刻。财报、指引、监管出口限制和利率通胀意外等才纳入；传闻或旧报道二次转发不当成新信号。</li>
+            <li><strong>怎么用：</strong>规避跳空和追价。上破站稳、回踩守住才进入多头观察；下破后反抽不过才进入空头观察。收回区间就是对应方向的失效；未确认就观望。换算实际盘口点差、滑点、手续费与永续资金费，再看目标价能否覆盖这些成本。</li>
+          </ul>
+          <p class="notice">网站开着时显示行情与规则状态。后台定时检查或消息提醒由启用的 Codex 任务负责，网站本身不发站外推送，也不下单。</p>
         </section>
         <section id="import" class="panel">
           <h2>行情文件格式</h2>

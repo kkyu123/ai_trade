@@ -2,6 +2,7 @@ import { importMarket, localBounds, MAX_BYTES, measureRisk, replay } from './eng
 import { DEMOS } from './demo.js';
 import { amount, dayText, paintEquity, paintPrices, percent, price, timeText } from './chart.js';
 import { FEEDS, fetchOnline, HISTORY_REFRESH_MS, isQuoteStale, QUOTE_REFRESH_MS, refreshDue } from './feeds.js';
+import { HOUR, WATCH_RULES, equitiesWidgetURL } from './market-watch.js';
 
 const $ = id => document.getElementById(id);
 const txt = (id, value) => { $(id).textContent=value; };
@@ -75,7 +76,7 @@ function drawMarket() {
   txt('recent-title',selected.sampled?'最近采样棒':'最近 K 线');
   txt('chart-quote-label',selected.sampled?'末段采样收价':'末根收盘');
   txt('data-kind',selected.kind==='demo'?'合成样本':selected.kind==='online'?
-    (selected.sampled?'黄金采样':'已收盘日线'):'导入 · 非实时');
+    (selected.id==='gold-perp'?'永续小时线':selected.sampled?'黄金采样':'已收盘日线'):'导入 · 非实时');
   $('data-kind').classList.toggle('imported',selected.kind!=='demo');
   txt('data-label',selected.label); txt('source',selected.source);
   txt('interval',selected.interval+' · '+selected.bars.length+' 根');
@@ -132,23 +133,48 @@ function setDataset(d) {
 
 function renderOnline() {
   const d=selected;
+  renderGoldHour(d);
   $('online-panel').hidden=d.kind!=='online';
   if(d.kind!=='online') return;
   const quote=d.quote.data, stale=isQuoteStale(quote), info=$('live-status');
-  txt('live-heading',d.label+' 在线参考价');
+  txt('live-heading',d.label+' · '+(d.quoteLabel??'在线参考价'));
   txt('live-price',quote ? amount(quote.price) : '—');
   txt('live-unit',d.unit);
   txt('live-source',d.quoteBy); $('live-source').href=d.quoteDocs;
   txt('live-time',quote ? '源时间：'+tickTime.format(quote.time)+'（北京）' : '尚未取得有效报价');
   info.className='pill '+(d.quote.error?'issue':quote&&!stale?'fresh':'stale');
   info.textContent=d.quote.error ? (quote?'更新失败 · 保留上次':'报价请求失败') :
-    quote ? (stale?'报价较旧':'已取得参考价') : '正在取价';
+    quote ? (stale?'报价较旧':'行情已更新') : '正在取价';
   info.title=d.quote.error || (quote&&stale?'源时间超过 3 分钟或与本机时钟不一致；休市或数据延迟时也可能出现。':'');
   const last=d.bars.at(-1);
   txt('history-state',d.history.error
     ? (last?'图表更新失败 · 保留上一次序列':'暂未取得图表数据')+'。'+d.history.error
-    : last ? (d.sampled?'黄金 30 分钟采样':'BTC 已收盘日线')+' · '+d.bars.length+' 根'+(d.history.cached?' · 源返回缓存':'')
+    : last ? d.historyLabel+' · '+d.bars.length+' 根'+(d.history.cached?' · 源返回缓存':'')
     : '正在拉取图表数据…');
+  $('perp-quote-detail').hidden=d.id!=='gold-perp'||!quote;
+  txt('perp-quote-detail',d.id==='gold-perp'&&quote
+    ? '指数 '+amount(quote.index)+' · 最新资金费率 '+(quote.funding*100).toFixed(4)+'% · 标记价不是成交价':'');
+}
+
+function renderGoldHour(d) {
+  $('gold-hour-panel').hidden=d.id!=='gold-perp';
+  if(d.id!=='gold-perp') return;
+  const a=d.history.activity;
+  const ready=!!a&&!d.history.error&&a.fresh&&a.end===Math.floor(Date.now()/HOUR)*HOUR;
+  const signals=ready?a.signals:[];
+  const badge=$('gold-hour-badge');
+  badge.className='pill '+(d.history.error?'issue':!ready?'stale':signals.length?'stale':'fresh');
+  badge.textContent=d.history.error?'小时数据更新失败':!ready?'等待最新小时线':signals.length?'检测到异动':'未触发异动';
+  txt('gold-hour-move',a?.movePct==null?'—':percent(a.movePct));
+  color($('gold-hour-move'),a?.movePct??0);
+  txt('gold-hour-buys',a?.buyPct==null?'—':a.buyPct.toFixed(1)+'%');
+  txt('gold-hour-levels',a?.high==null?'—':amount(a.high)+' / '+amount(a.low));
+  txt('gold-hour-time',(a?'收盘 '+tickTime.format(a.end)+'（北京） · ':'')+'周末永续与现货分开看。');
+  txt('gold-hour-action',!ready?'最新闭合小时尚未确认；保留可用旧值，不依据旧值发出方向信号。':
+    signals.includes('range-up')?'已收盘突破前 24 小时高点。观察回踩能否守住突破位；收回区间内则取消做多观察。':
+    signals.includes('range-down')?'已收盘跌破前 24 小时低点。观察反抽能否被原支撑压住；收回区间内则取消做空观察。':
+    signals.length?'小时波动达到阈值。先等关键位确认，单根涨跌不作为入场信号。':
+    '尚未触发小时绝对涨跌 ≥ '+WATCH_RULES.goldHourPct+'% 或收盘突破前 '+WATCH_RULES.goldRangeHours+' 小时区间。主动买量占优不等于突破。');
 }
 
 function launchPoll(d,part,now) {
@@ -163,9 +189,10 @@ function launchPoll(d,part,now) {
       if(d.bars.length && next.bars.at(-1).time<d.bars.at(-1).time) throw new Error('源返回较早的序列。');
       const firstLoad=!d.bars.length;
       d.bars=next.bars; d.snapshotAt=Date.now(); d.history.cached=next.cached;
+      d.history.activity=next.activity??null;
       if(d===selected) {
         resetReplayDates(true);
-        if(firstLoad && !result) putNotice('replay-status',d.sampled?'黄金采样序列已取得，可运行回放。':'已取得收盘日线，可运行回放。');
+        if(firstLoad && !result) putNotice('replay-status','已取得'+d.historyLabel+'，可运行回放。');
         if(view==='market') drawMarket();
       }
     }
@@ -200,7 +227,7 @@ function renderTradeTable() {
 }
 function renderReplay() {
   $('replay-output').hidden=false; $('replay-trades').hidden=false;
-  const source=selected.kind==='demo'?'合成样本':selected.kind==='imported'?'本地导入':selected.sampled?'黄金分时采样':'交易所收盘日线';
+  const source=selected.kind==='demo'?'合成样本':selected.kind==='imported'?'本地导入':selected.historyLabel;
   txt('tested-window',selected.label+' · '+source+' · '+dayText(result.first)+' 至 '+dayText(result.last)+'（北京）'+
     (selected.snapshotAt?' · 取数快照 '+timeText(selected.snapshotAt):''));
   $('equity-legend').replaceChildren(...result.variants.map(v=>dom('span','legend-dot '+v.mode,labels[v.mode])));
@@ -346,6 +373,7 @@ window.addEventListener('resize',()=>{
 updateDatasetSelect();
 resetReplayDates();
 showView();
+$('equity-quotes').src=equitiesWidgetURL();
 $('refresh-data').addEventListener('click',()=>{
   if(!updateOnline() && selected.kind==='online') {
     putNotice('file-status','当前在自动检查间隔内：参考价约 30 秒，图表约 5 分钟。');

@@ -1,4 +1,5 @@
 import { DAY, normalizeBars, timeMs } from './engine.js';
+import { GOLD_SYMBOL, HOUR, goldHourActivity } from './market-watch.js';
 
 export const QUOTE_REFRESH_MS = 30_000;
 export const HISTORY_REFRESH_MS = 300_000;
@@ -8,9 +9,18 @@ const HALF_HOUR = 30 * MINUTE;
 const MAX_CLOCK_AHEAD_MS = 90_000;
 
 export const FEEDS = Object.freeze({
+  'gold-perp': Object.freeze({
+    id:'gold-perp', label:'XAUUSDT 永续', kind:'online', interval:'1h', sampled:false, unit:'USDT',
+    detail:'Binance USDⓈ-M · 已收盘小时线',
+    source:'币安 USDⓈ-M 永续成交 K 线；报价区为标记价。不是现货黄金或 XAUT。',
+    historyLabel:'币安永续已收盘小时线', quoteLabel:'标记价',
+    quoteBy:'Binance Futures', quoteDocs:'https://www.binance.com/en/futures/XAUUSDT',
+    quoteUrl:'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=XAUUSDT',
+    historyUrl:'https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1h&limit=300',
+  }),
   'gold-auto': Object.freeze({
     id:'gold-auto', label:'XAU/USD', kind:'online', interval:'30m', sampled:true, unit:'USD/盎司',
-    detail:'近 48 小时 · 30 分钟采样棒',
+    detail:'近 48 小时 · 30 分钟采样棒', historyLabel:'现货黄金 30 分钟采样',
     source:'XAUS 公开分时采样（约 5 分钟一笔），不是券商原始 K 线。',
     quoteBy:'Gold API', quoteDocs:'https://gold-api.com/docs',
     quoteUrl:'https://api.gold-api.com/price/XAU',
@@ -18,7 +28,7 @@ export const FEEDS = Object.freeze({
   }),
   'btc-auto': Object.freeze({
     id:'btc-auto', label:'BTC/USDT', kind:'online', interval:'1d', sampled:false, unit:'USDT',
-    detail:'Binance Spot · 已收盘日线',
+    detail:'Binance Spot · 已收盘日线', historyLabel:'BTC 已收盘日线',
     source:'Binance 公开现货日线；排除尚未收盘的最后一根。',
     quoteBy:'Binance Spot', quoteDocs:'https://developers.binance.com/en/docs/products/spot/faqs/market_data_only',
     quoteUrl:'https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDT&limit=1',
@@ -41,6 +51,11 @@ const checkedTime = (raw, now) => {
 };
 
 export function parseReference(id, payload, now=Date.now()) {
+  if(id==='gold-perp' && payload?.symbol===GOLD_SYMBOL) {
+    const funding=numeric(payload.lastFundingRate);
+    if(!Number.isFinite(funding)||Math.abs(funding)>1) throw dataError();
+    return {price:positive(payload.markPrice),index:positive(payload.indexPrice),funding,time:checkedTime(payload.time,now)};
+  }
   if(id==='gold-auto' && payload?.symbol==='XAU' && payload?.currency==='USD') {
     return { price:positive(payload.price), time:checkedTime(payload.updatedAt,now) };
   }
@@ -99,6 +114,23 @@ export function btcClosedBars(payload, now=Date.now()) {
   return { bars:normalizeBars(parsed), cached:false };
 }
 
+export function xauPerpClosedBars(payload, now=Date.now()) {
+  if(!Array.isArray(payload)||payload.length>500) throw dataError();
+  const rows=[], takers=new Map();
+  for(const b of payload) {
+    if(!Array.isArray(b)||b.length<10||!Number.isSafeInteger(b[0])||b[0]%HOUR!==0||
+      b[0]>now+MAX_CLOCK_AHEAD_MS||b[6]!==b[0]+HOUR-1) throw dataError();
+    if(b[6]>=now) continue;
+    const total=numeric(b[5]), buy=numeric(b[9]);
+    if(!Number.isFinite(total)||!Number.isFinite(buy)||buy<0||total<buy||takers.has(b[0])) throw dataError();
+    takers.set(b[0],buy);
+    rows.push([b[0],...b.slice(1,5).map(positive),total]);
+  }
+  if(rows.length<2) throw new Error('XAUUSDT 已收盘小时线不足。');
+  const bars=normalizeBars(rows);
+  return {bars,cached:false,activity:goldHourActivity(bars,takers,now)};
+}
+
 async function publicJson(url, fetcher) {
   const r=await fetcher(url,{
     method:'GET', credentials:'omit', redirect:'error', mode:'cors',
@@ -114,5 +146,6 @@ export async function fetchOnline(id, part, { fetcher=fetch, now=()=>Date.now() 
   const data=await publicJson(part==='quote'?feed.quoteUrl:feed.historyUrl,fetcher);
   const at=now();
   if(part==='quote') return parseReference(id,data,at);
+  if(id==='gold-perp') return xauPerpClosedBars(data,at);
   return id==='gold-auto' ? goldSampleBars(data,at) : btcClosedBars(data,at);
 }
