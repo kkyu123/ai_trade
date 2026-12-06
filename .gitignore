@@ -8,3 +8,5 @@ node_modules/
 .local/
 test-results/
 !dist/
+dist/.openai/
+dist/server/

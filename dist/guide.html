@@ -17,7 +17,7 @@
     <div class="top-inner">
       <a href="./index.html" class="brand"><img src="./mark.svg" alt="" width="38" height="38"><span><strong>AI Trade</strong><small>交易研究台</small></span></a>
       <nav class="main-nav" aria-label="工作台">
-        <a href="./index.html#market">行情总览</a><a href="./index.html#replay">策略回放</a><a href="./index.html#risk">风险测算</a>
+        <a href="./index.html#market">行情总览</a><a href="./healthcare.html">AI 医疗</a><a href="./index.html#replay">策略回放</a><a href="./index.html#risk">风险测算</a>
         <a href="./guide.html" aria-current="page">使用手册</a>
       </nav>
       <div class="local-badge"><span></span> 浏览器本地计算</div>
@@ -34,7 +34,7 @@
         <h2>目录</h2>
         <nav>
           <a href="#start">第一次使用</a><a href="#online">自动行情</a><a href="#alerts">异动与新闻规则</a><a href="#import">行情文件格式</a>
-          <a href="#market">读图与数据核对</a><a href="#replay">策略回放</a>
+          <a href="#market">读图与数据核对</a><a href="#healthcare">AI 医疗观察</a><a href="#replay">策略回放</a>
           <a href="#risk">单笔风险测算</a><a href="#study">原项目与黄金案例</a>
           <a href="#checklist">转到交易平台前</a><a href="#support">排错与本地运行</a>
         </nav>
@@ -73,6 +73,16 @@
             <li><strong>怎么用：</strong>规避跳空和追价。上破站稳、回踩守住才进入多头观察；下破后反抽不过才进入空头观察。收回区间就是对应方向的失效；未确认就观望。换算实际盘口点差、滑点、手续费与永续资金费，再看目标价能否覆盖这些成本。</li>
           </ul>
           <p class="notice">网站开着时显示行情与规则状态。后台定时检查或消息提醒由启用的 Codex 任务负责，网站本身不发站外推送，也不下单。</p>
+        </section>
+        <section id="healthcare" class="panel">
+          <h2>AI 医疗观察：按日检查</h2>
+          <ol>
+            <li>打开<a href="./healthcare.html">AI 医疗</a>。按市场筛选公司及公告。行情列显示交易所当地收盘日、单日、近 20 个交易日与量比。报价按本币，不做跨币种涨幅合成。</li>
+            <li>美股仅在同一交易日与各自行业参照比较：医疗用 XLV，制药与研发工具用 XBI。基准缺失或两边日期不一致，显示空白；A 股与港股不套用美国行业指数。</li>
+            <li>每日北京时间 07:30 核对新日线和公司公告；休市不重复提示旧收盘。新收盘绝对涨跌至少 5%，且美股相对自身基准同向偏离至少 3 个百分点，才列为异动候选。</li>
+            <li>优先关注财报指引、付费合同、临床结果、审批支付、融资和并购。公告包含出处和下一项核验。试验开始、厂商合作或股价跳动只做观察，不替代实际数据与现金流。</li>
+            <li>「读取最新快照」查看服务器已保存的数据，不触发实时行情抓取。数据失败会保留带原日期的旧行情；本地静态版读内置快照。本页不连接交易账户。</li>
+          </ol>
         </section>
         <section id="import" class="panel">
           <h2>行情文件格式</h2>

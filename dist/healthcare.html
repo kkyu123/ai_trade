@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1420">
+  <meta name="description" content="AI Trade 的 AI 医疗主题观察：已收盘行情、板块基准和带原始出处的业务事件。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'">
+  <title>AI 医疗观察 · AI Trade</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./healthcare.css">
+  <script type="module" src="./healthcare.js"></script>
+</head>
+<body>
+  <a class="skip" href="#health-main">跳到主要内容</a>
+  <header class="topbar"><div class="top-inner">
+    <a href="./index.html" class="brand"><img src="./mark.svg" alt="" width="38" height="38"><span><strong>AI Trade</strong><small>交易研究台</small></span></a>
+    <nav class="main-nav" aria-label="工作台">
+      <a href="./index.html#market">行情总览</a><a href="./healthcare.html" aria-current="page">AI 医疗</a>
+      <a href="./index.html#replay">策略回放</a><a href="./index.html#risk">风险测算</a><a href="./guide.html#healthcare">使用手册</a>
+    </nav>
+  </div></header>
+  <main class="shell health-shell" id="health-main">
+    <section class="panel health-hero" aria-labelledby="health-title">
+      <div>
+        <p class="eyebrow">THEME WATCH · AI HEALTHCARE</p>
+        <h1 id="health-title">AI 医疗观察</h1>
+        <p class="lead muted">先确认医院和药企是否在付费，再看增长是否扩散到多家公司。股价上涨、开启试验与获得上市批准，分开记录。</p>
+      </div>
+      <div class="health-clock">
+        <p><strong>每日 07:30 · 北京时间</strong></p>
+        <p class="muted" id="health-state" role="status" aria-live="polite">正在读取最近一次日更快照…</p>
+        <button class="button secondary sm" id="health-reload" type="button">读取最新快照</button>
+      </div>
+    </section>
+    <noscript><p class="notice warn">启用 JavaScript 后可查看和筛选行情与事件。也可打开<a href="./data/healthcare.json">备份数据</a>。</p></noscript>
+    <p class="notice warn" id="health-degraded" hidden></p>
+
+    <section class="stats health-stats" aria-label="主题摘要">
+      <article class="stat"><p>美股上涨家数</p><strong id="health-up">—</strong><small id="health-date">等待已收盘数据</small></article>
+      <article class="stat"><p>跑赢各自板块基准</p><strong id="health-ahead">—</strong><small>只比对同一个美股交易日</small></article>
+      <article class="stat"><p>近 30 天重点公告</p><strong id="health-material">—</strong><small>独立于股价异动计数</small></article>
+    </section>
+
+    <section class="panel" aria-labelledby="health-watch-title">
+      <div class="panel-head wrap">
+        <div><h2 id="health-watch-title">观察名单</h2><p class="muted">收盘价按本币显示。点击代码核对行情，右滑或聚焦表格查看更多列。</p></div>
+        <div class="range health-filters" role="group" aria-label="筛选市场">
+          <button type="button" data-health-market="all" aria-pressed="true">全部</button>
+          <button type="button" data-health-market="US" aria-pressed="false">美股</button>
+          <button type="button" data-health-market="HK" aria-pressed="false">港股</button>
+          <button type="button" data-health-market="CN" aria-pressed="false">A 股</button>
+        </div>
+      </div>
+      <p class="health-benchmarks muted" id="health-benchmarks">XLV / XBI · 等待基准</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="health-watch-title">
+        <table class="health-table">
+          <thead><tr><th scope="col">公司</th><th scope="col">赛道</th><th scope="col">收盘 / 交易日</th><th scope="col">单日</th><th scope="col">近 20 日</th><th scope="col">对基准</th><th scope="col">量比</th><th scope="col">下一项核验</th></tr></thead>
+          <tbody id="health-watch"><tr><td colspan="8" class="muted">正在加载观察名单。</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="health-news-title">
+      <div class="panel-head wrap">
+        <div><h2 id="health-news-title">事件与公告</h2><p class="muted">按公告发布日排序。每条保留原始出处和下一项核验。</p></div>
+        <label class="field health-news-filter"><span>事件显示</span><select id="health-news-priority"><option value="all">全部事件</option><option value="material">仅重点</option></select></label>
+      </div>
+      <ul class="health-events" id="health-events"><li class="muted">正在加载已记录公告。</li></ul>
+      <button type="button" class="button secondary sm" id="health-news-more" hidden>显示更多公告</button>
+    </section>
+
+    <section class="panel health-method" aria-labelledby="health-method-title">
+      <h2 id="health-method-title">怎么判断是不是新风口</h2>
+      <div class="health-questions">
+        <div><h3>商业化</h3><p class="muted">看付费检查量、许可证和软件合同，而不是只看合作名单。</p></div>
+        <div><h3>临床与支付</h3><p class="muted">区分入组、结果、审批、支付覆盖；同时看融资和稀释。</p></div>
+        <div><h3>市场确认</h3><p class="muted">看多家公司是否持续跑赢本行业。单只股票涨停或跳水，不代表主题整体。</p></div>
+      </div>
+      <p class="muted small">数据为 Yahoo Finance 常规盘已收盘日线，非可成交报价。近 20 日为与 20 个交易日前相比，未做股息再投资；量比以此前 20 个交易日均量为分母。XLV 对照医疗板块，XBI 对照生物科技。港股和 A 股不与美股基准混算。</p>
+      <p class="muted small">新收盘绝对波动 ≥5%；美股还需同向相对基准 ≥3 个百分点，才列异常候选。休市保留上个收盘，不重复提醒。数据缺失或仍待核对时只观察。<a href="./guide.html#healthcare">完整口径</a></p>
+    </section>
+  </main>
+</body>
+</html>

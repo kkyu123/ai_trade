@@ -6,13 +6,13 @@ const root = new URL('../dist/',import.meta.url);
 const read = url => readFileSync(url,'utf8');
 
 test('静态入口、手册目录和资源路径在项目子路径部署下闭合',()=>{
-  for (const page of ['index.html','guide.html']) {
+  for (const page of ['index.html','guide.html','healthcare.html']) {
     const url = new URL(page,root);
     const html = read(url);
     const policy=html.match(/\bconnect-src ([^";]+)/u)?.[1];
     assert.equal(policy,page==='index.html'
       ? 'https://api.gold-api.com https://xaus.com https://data-api.binance.vision https://fapi.binance.com'
-      : "'none'");
+      : page==='healthcare.html' ? "'self'" : "'none'");
     if(page==='index.html') {
       assert.match(html,/frame-src https:\/\/www\.tradingview-widget\.com"/u);
       assert.match(html,/<option value="gold-perp">/u);

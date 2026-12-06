@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-06T04:18:30.701Z",
+  "quotes": {
+    "TEM": {
+      "symbol": "TEM",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 63.09000015258789,
+      "dayPct": -1.591,
+      "periodPct": -10.4217,
+      "volumeRatio": 0.528
+    },
+    "GEHC": {
+      "symbol": "GEHC",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 84.08999633789062,
+      "dayPct": 1.6562,
+      "periodPct": 0.406,
+      "volumeRatio": 0.829
+    },
+    "HTFL": {
+      "symbol": "HTFL",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 44.79999923706055,
+      "dayPct": -0.4444,
+      "periodPct": -13.7632,
+      "volumeRatio": 0.624
+    },
+    "SDGR": {
+      "symbol": "SDGR",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 25.469999313354492,
+      "dayPct": -0.1176,
+      "periodPct": -11.4703,
+      "volumeRatio": 0.7
+    },
+    "RXRX": {
+      "symbol": "RXRX",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 3.2100000381469727,
+      "dayPct": -8.0229,
+      "periodPct": -8.2857,
+      "volumeRatio": 0.83
+    },
+    "BMY": {
+      "symbol": "BMY",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 64.87999725341797,
+      "dayPct": 2.7721,
+      "periodPct": 2.7721,
+      "volumeRatio": 1.207
+    },
+    "3696.HK": {
+      "symbol": "3696.HK",
+      "session": "2026-12-04",
+      "currency": "HKD",
+      "close": 31.940000534057617,
+      "dayPct": -4.5427,
+      "periodPct": -14.7357,
+      "volumeRatio": 0.896
+    },
+    "688271.SS": {
+      "symbol": "688271.SS",
+      "session": "2026-12-04",
+      "currency": "CNY",
+      "close": 115.44000244140625,
+      "dayPct": 1.6376,
+      "periodPct": -3.6394,
+      "volumeRatio": 1.346
+    },
+    "XLV": {
+      "symbol": "XLV",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 185.3800048828125,
+      "dayPct": 1.567,
+      "periodPct": 0.2542,
+      "volumeRatio": 0.85
+    },
+    "XBI": {
+      "symbol": "XBI",
+      "session": "2026-12-04",
+      "currency": "USD",
+      "close": 164.49000549316406,
+      "dayPct": -0.079,
+      "periodPct": 10.8423,
+      "volumeRatio": 0.881
+    }
+  },
+  "events": [
+    {
+      "date": "2026-12-03",
+      "symbols": [
+        "3696.HK"
+      ],
+      "type": "clinical",
+      "material": false,
+      "title": "英矽智能公布一项新的临床前候选药",
+      "summary": "公司完成候选物选择，仍处临床前阶段；这不是人体疗效或上市进展。",
+      "next": "观察后续监管申报和首次人体数据，而非按临床突破计价。",
+      "source": "https://insilico.com/news/pr6d52c6e98d89388963ce-ai-against-aging-target-insilico-medicine-nominates-oral-biased-apj-agonist-ism3167-as-preclinical-c"
+    },
+    {
+      "date": "2026-12-01",
+      "symbols": [
+        "TEM"
+      ],
+      "type": "acquisition",
+      "material": true,
+      "title": "Tempus AI 完成 Personalis 收购",
+      "summary": "扩展肿瘤监测业务。并购可以提高合并营收，但不能直接证明有机增速提高。",
+      "next": "等首份并表财报，拆开数据与应用的可比增长和经营现金流。",
+      "source": "https://investors.tempus.com/news/news-details/2026/Tempus-Completes-Acquisition-of-Personalis/default.aspx"
+    },
+    {
+      "date": "2026-12-01",
+      "symbols": [
+        "HTFL"
+      ],
+      "type": "clinical",
+      "material": false,
+      "title": "Heartflow 两项冠脉研究开始入组",
+      "summary": "试验针对高风险无症状患者。开始入组不等于疗效验证或医保扩大覆盖。",
+      "next": "跟踪对照结果、收费检查量和支付方决定。",
+      "source": "https://ir.heartflow.com/news-releases/news-release-details/heartflow-begins-enrollment-high-risk-asymptomatic-randomized"
+    },
+    {
+      "date": "2026-11-24",
+      "symbols": [
+        "GEHC"
+      ],
+      "type": "product",
+      "material": false,
+      "title": "GE HealthCare 扩展 CT 及 AI 工作流",
+      "summary": "新产品与流程优化是商业机会，不等于已经产生单列 AI 收入。",
+      "next": "看设备订单转换和影像分部利润率。",
+      "source": "https://investor.gehealthcare.com/news-releases/news-release-details/ge-healthcare-expands-ct-portfolio-new-imaging-systems-and-ai"
+    },
+    {
+      "date": "2026-11-12",
+      "symbols": [
+        "HTFL"
+      ],
+      "type": "earnings",
+      "material": true,
+      "title": "Heartflow 三季度营业收入同比增长 57%",
+      "summary": "公司上调全年营收指引至 2.62–2.64 亿美元；三季度仍处于 GAAP 净亏损。",
+      "next": "区分新增付费检查量、支付覆盖与利润兑现。",
+      "source": "https://ir.heartflow.com/news-releases/news-release-details/heartflow-reports-third-quarter-2026-financial-results-and"
+    },
+    {
+      "date": "2026-11-04",
+      "symbols": [
+        "SDGR"
+      ],
+      "type": "earnings",
+      "material": true,
+      "title": "Schrödinger 上调 2026 年合同价值与药物研发收入指引",
+      "summary": "三季度软件收入增长 6%，托管软件收入增长 49%；两项口径有包含关系。",
+      "next": "看 Bunsen 的新增客户、合同价值和可重复的软件收入。",
+      "source": "https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+    },
+    {
+      "date": "2026-11-02",
+      "symbols": [
+        "RXRX"
+      ],
+      "type": "earnings",
+      "material": false,
+      "title": "Recursion 将预计现金支撑期延长至 2029 年内",
+      "summary": "该估计计入 10 月增发净款，不代表产品获批或已经具备自我造血能力。",
+      "next": "跟踪更大临床样本、经营支出以及新增股本。",
+      "source": "https://ir.recursion.com/news-releases/news-release-details/recursion-reports-third-quarter-2026-financial-results-and"
+    },
+    {
+      "date": "2026-10-27",
+      "symbols": [
+        "BMY"
+      ],
+      "type": "commercial",
+      "material": false,
+      "title": "Anthropic 公布与百时美施贵宝等药企的联合研发进展",
+      "summary": "这是直接技术与研究合作；该公告未量化对应收入，不把关联关系当订单。",
+      "next": "看研究工具是否从试用进入可持续使用，及是否披露业务效果。",
+      "source": "https://www.anthropic.com/research/early-progress-drug-development"
+    }
+  ],
+  "missing": []
+}
