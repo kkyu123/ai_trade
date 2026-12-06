@@ -29,7 +29,7 @@ npm test
 
 Windows PowerShell 7 与 Node.js 22+ 上可手动运行 `npm run monitor`，返回固定标的的带时间行情与异常候选。美股用 Yahoo Finance 参考报价和常规盘 5 分钟线；小时绝对涨跌 ≥ 2% 或日变动 ≥ 4% 才列候选。收盘后的旧报价不会反复触发。后台提醒由启用的 Codex 任务处理，网页不独立发送通知。
 
-AI 医疗模块可用 `npm run monitor:healthcare` 单独核对已收盘日线。对在线更新，先读取 `/api/healthcare` 与 `/api/healthcare/contract`，按合同传入新的一手公告；服务尝试刷新行情，失败时保留带原交易日的旧值。更新任务只通过当前私有站点的 Sites 服务访问（每轮从 `get_site` 获取授权，凭据只放在发往该站的请求头）。更新后回读验证，并对照新增关注项；无新公告传空数组。扩大站点访问范围前先重新配置写入授权。常规快照写入 R2，不需要重新发布网站。
+AI 医疗模块可用 `npm run monitor:healthcare` 单独核对已收盘日线。Codex 本机定时任务先从项目目录执行 `pwsh -NoProfile -File scripts/healthcare-quotes.ps1`，再用 `scripts/healthcare-publish.ps1` 更新在线快照，网页不必打开。写入脚本从标准输入读取 `origin`、`secret`（每次由 Sites `get_site` 在内存中取得）、采集得到的 `quotes` 和新的一手公告 `events`（无则空数组）；`-Read` 只读快照。凭据只进私有站点请求头，不落盘。云端行情回退失败时保留带原交易日的旧值。写入后验证回读；日常更新只写 R2，不重新发布。扩大站点访问范围前先重新配置写入授权。
 
 | 路径 | 用途 |
 |---|---|
