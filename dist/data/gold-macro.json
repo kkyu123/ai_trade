@@ -1,0 +1,1312 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "events": [
+    {
+      "id": "auction10:2026-09-09:91282CRF0",
+      "kind": "auction10",
+      "period": "2026-09-09",
+      "at": "2026-09-09T17:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "91282CRF0",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+        "measures": [
+          {
+            "key": "high-yield",
+            "label": "得标最高收益率",
+            "unit": "auction-yield",
+            "actual": 4.834,
+            "previous": {
+              "period": "2026-08-12",
+              "value": 4.683,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-09-10",
+              "value": 4.033,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 3
+          },
+          {
+            "key": "cover",
+            "label": "投标倍数",
+            "unit": "ratio",
+            "actual": 2.71,
+            "previous": {
+              "period": "2026-08-12",
+              "value": 2.53,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-09-10",
+              "value": 2.65,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "auction30:2026-09-10:912810UW6",
+      "kind": "auction30",
+      "period": "2026-09-10",
+      "at": "2026-09-10T17:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "912810UW6",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+        "measures": [
+          {
+            "key": "high-yield",
+            "label": "得标最高收益率",
+            "unit": "auction-yield",
+            "actual": 5.308,
+            "previous": {
+              "period": "2026-08-13",
+              "value": 5.216,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-09-11",
+              "value": 4.651,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 3
+          },
+          {
+            "key": "cover",
+            "label": "投标倍数",
+            "unit": "ratio",
+            "actual": 2.61,
+            "previous": {
+              "period": "2026-08-13",
+              "value": 2.39,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-09-11",
+              "value": 2.38,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "fomc:2026-09-16",
+      "kind": "fomc",
+      "period": "2026-09-16",
+      "at": "2026-09-16T18:00:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+        "measures": [
+          {
+            "key": "fed-range",
+            "label": "联邦基金目标区间",
+            "unit": "range",
+            "actual": [
+              3.75,
+              4
+            ],
+            "previous": {
+              "period": "2026-07-29",
+              "value": [
+                3.5,
+                3.75
+              ],
+              "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+            },
+            "yearAgo": null,
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "pce:2026-08",
+      "kind": "pce",
+      "period": "2026-08",
+      "at": "2026-09-30T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-august-2026",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.bea.gov/news/2026/personal-income-and-outlays-august-2026",
+        "measures": [
+          {
+            "key": "pce",
+            "label": "总体 PCE 同比",
+            "unit": "percent",
+            "actual": 3.4,
+            "previous": {
+              "period": "2026-07",
+              "value": 3.4,
+              "source": "https://fred.stlouisfed.org/series/PCEPI"
+            },
+            "yearAgo": {
+              "period": "2025-08",
+              "value": 2.7,
+              "source": "https://fred.stlouisfed.org/series/PCEPI"
+            }
+          },
+          {
+            "key": "core-pce",
+            "label": "核心 PCE 同比",
+            "unit": "percent",
+            "actual": 3,
+            "previous": {
+              "period": "2026-07",
+              "value": 3,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            },
+            "yearAgo": {
+              "period": "2025-08",
+              "value": 2.9,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            }
+          },
+          {
+            "key": "core-pce-mom",
+            "label": "核心 PCE 环比",
+            "unit": "percent",
+            "actual": 0.2,
+            "previous": {
+              "period": "2026-07",
+              "value": 0.1,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            },
+            "yearAgo": {
+              "period": "2025-08",
+              "value": 0.2,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            }
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "auction10:2026-10-07:91282CRF0",
+      "kind": "auction10",
+      "period": "2026-10-07",
+      "at": "2026-10-07T17:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "91282CRF0",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+        "measures": [
+          {
+            "key": "high-yield",
+            "label": "得标最高收益率",
+            "unit": "auction-yield",
+            "actual": 5.3,
+            "previous": {
+              "period": "2026-09-09",
+              "value": 4.834,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-10-08",
+              "value": 4.117,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 3
+          },
+          {
+            "key": "cover",
+            "label": "投标倍数",
+            "unit": "ratio",
+            "actual": 2.77,
+            "previous": {
+              "period": "2026-09-09",
+              "value": 2.71,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-10-08",
+              "value": 2.48,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "auction30:2026-10-08:912810UW6",
+      "kind": "auction30",
+      "period": "2026-10-08",
+      "at": "2026-10-08T17:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "912810UW6",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+        "measures": [
+          {
+            "key": "high-yield",
+            "label": "得标最高收益率",
+            "unit": "auction-yield",
+            "actual": 5.618,
+            "previous": {
+              "period": "2026-09-10",
+              "value": 5.308,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-10-09",
+              "value": 4.734,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 3
+          },
+          {
+            "key": "cover",
+            "label": "投标倍数",
+            "unit": "ratio",
+            "actual": 2.54,
+            "previous": {
+              "period": "2026-09-10",
+              "value": 2.61,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-10-09",
+              "value": 2.38,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "fomc:2026-10-28",
+      "kind": "fomc",
+      "period": "2026-10-28",
+      "at": "2026-10-28T18:00:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "measures": [
+          {
+            "key": "fed-range",
+            "label": "联邦基金目标区间",
+            "unit": "range",
+            "actual": [
+              3.75,
+              4
+            ],
+            "previous": {
+              "period": "2026-09-16",
+              "value": [
+                3.75,
+                4
+              ],
+              "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
+            },
+            "yearAgo": {
+              "period": "2025-09-17",
+              "value": [
+                4,
+                4.25
+              ],
+              "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm"
+            },
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "pce:2026-09",
+      "kind": "pce",
+      "period": "2026-09",
+      "at": "2026-10-29T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026",
+        "measures": [
+          {
+            "key": "pce",
+            "label": "总体 PCE 同比",
+            "unit": "percent",
+            "actual": 3.6,
+            "previous": {
+              "period": "2026-08",
+              "value": 3.5,
+              "source": "https://fred.stlouisfed.org/series/PCEPI"
+            },
+            "yearAgo": {
+              "period": "2025-09",
+              "value": 2.8,
+              "source": "https://fred.stlouisfed.org/series/PCEPI"
+            }
+          },
+          {
+            "key": "core-pce",
+            "label": "核心 PCE 同比",
+            "unit": "percent",
+            "actual": 3.1,
+            "previous": {
+              "period": "2026-08",
+              "value": 3,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            },
+            "yearAgo": {
+              "period": "2025-09",
+              "value": 2.8,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            }
+          },
+          {
+            "key": "core-pce-mom",
+            "label": "核心 PCE 环比",
+            "unit": "percent",
+            "actual": 0.3,
+            "previous": {
+              "period": "2026-08",
+              "value": 0.3,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            },
+            "yearAgo": {
+              "period": "2025-09",
+              "value": 0.2,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            }
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "jobs:2026-10",
+      "kind": "jobs",
+      "period": "2026-10",
+      "at": "2026-11-06T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://fred.stlouisfed.org/series/PAYEMS",
+        "measures": [
+          {
+            "key": "net",
+            "label": "新增非农就业",
+            "unit": "thousand",
+            "actual": 144,
+            "previous": {
+              "period": "2026-09",
+              "value": 3,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            },
+            "yearAgo": {
+              "period": "2025-10",
+              "value": -140,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            }
+          },
+          {
+            "key": "unemployment",
+            "label": "失业率",
+            "unit": "percent",
+            "actual": 4.1,
+            "previous": {
+              "period": "2026-09",
+              "value": 4.2,
+              "source": "https://fred.stlouisfed.org/series/UNRATE"
+            },
+            "yearAgo": null
+          },
+          {
+            "key": "payroll-yoy",
+            "label": "非农就业总量同比",
+            "unit": "percent",
+            "actual": 0.5,
+            "previous": {
+              "period": "2026-09",
+              "value": 0.3,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            },
+            "yearAgo": {
+              "period": "2025-10",
+              "value": 0.3,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            }
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "cpi:2026-10",
+      "kind": "cpi",
+      "period": "2026-10",
+      "at": "2026-11-10T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://fred.stlouisfed.org/series/CPIAUCNS",
+        "measures": [
+          {
+            "key": "headline",
+            "label": "总体 CPI 同比",
+            "unit": "percent",
+            "actual": null,
+            "previous": {
+              "period": "2026-09",
+              "value": 3.7,
+              "source": "https://fred.stlouisfed.org/series/CPIAUCNS"
+            },
+            "yearAgo": null
+          },
+          {
+            "key": "core",
+            "label": "核心 CPI 同比",
+            "unit": "percent",
+            "actual": null,
+            "previous": {
+              "period": "2026-09",
+              "value": 2.6,
+              "source": "https://fred.stlouisfed.org/series/CPILFENS"
+            },
+            "yearAgo": null
+          },
+          {
+            "key": "mom",
+            "label": "总体 CPI 环比（季调）",
+            "unit": "percent",
+            "actual": 0.4,
+            "previous": {
+              "period": "2026-09",
+              "value": 0.6,
+              "source": "https://fred.stlouisfed.org/series/CPIAUCSL"
+            },
+            "yearAgo": null
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "auction10:2026-11-10:91282CRX1",
+      "kind": "auction10",
+      "period": "2026-11-10",
+      "at": "2026-11-10T18:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "91282CRX1",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+        "measures": [
+          {
+            "key": "high-yield",
+            "label": "得标最高收益率",
+            "unit": "auction-yield",
+            "actual": 5.02,
+            "previous": {
+              "period": "2026-10-07",
+              "value": 5.3,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-11-12",
+              "value": 4.074,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 3
+          },
+          {
+            "key": "cover",
+            "label": "投标倍数",
+            "unit": "ratio",
+            "actual": 2.46,
+            "previous": {
+              "period": "2026-10-07",
+              "value": 2.77,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-11-12",
+              "value": 2.43,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "auction30:2026-11-12:912810UY2",
+      "kind": "auction30",
+      "period": "2026-11-12",
+      "at": "2026-11-12T18:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "912810UY2",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+        "measures": [
+          {
+            "key": "high-yield",
+            "label": "得标最高收益率",
+            "unit": "auction-yield",
+            "actual": 5.441,
+            "previous": {
+              "period": "2026-10-08",
+              "value": 5.618,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-11-13",
+              "value": 4.694,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 3
+          },
+          {
+            "key": "cover",
+            "label": "投标倍数",
+            "unit": "ratio",
+            "actual": 2.36,
+            "previous": {
+              "period": "2026-10-08",
+              "value": 2.54,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "yearAgo": {
+              "period": "2025-11-13",
+              "value": 2.29,
+              "source": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+            },
+            "places": 2
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "pce:2026-10",
+      "kind": "pce",
+      "period": "2026-10",
+      "at": "2026-11-25T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+        "measures": [
+          {
+            "key": "pce",
+            "label": "总体 PCE 同比",
+            "unit": "percent",
+            "actual": 3.8,
+            "previous": {
+              "period": "2026-09",
+              "value": 3.7,
+              "source": "https://fred.stlouisfed.org/series/PCEPI"
+            },
+            "yearAgo": {
+              "period": "2025-10",
+              "value": 2.7,
+              "source": "https://fred.stlouisfed.org/series/PCEPI"
+            }
+          },
+          {
+            "key": "core-pce",
+            "label": "核心 PCE 同比",
+            "unit": "percent",
+            "actual": 3.3,
+            "previous": {
+              "period": "2026-09",
+              "value": 3.1,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            },
+            "yearAgo": {
+              "period": "2025-10",
+              "value": 2.7,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            }
+          },
+          {
+            "key": "core-pce-mom",
+            "label": "核心 PCE 环比",
+            "unit": "percent",
+            "actual": 0.3,
+            "previous": {
+              "period": "2026-09",
+              "value": 0.3,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            },
+            "yearAgo": {
+              "period": "2025-10",
+              "value": 0.2,
+              "source": "https://fred.stlouisfed.org/series/PCEPILFE"
+            }
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "jobs:2026-11",
+      "kind": "jobs",
+      "period": "2026-11",
+      "at": "2026-12-04T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": {
+        "syncedAt": "2026-12-07T21:39:06.448Z",
+        "source": "https://fred.stlouisfed.org/series/PAYEMS",
+        "measures": [
+          {
+            "key": "net",
+            "label": "新增非农就业",
+            "unit": "thousand",
+            "actual": -6,
+            "previous": {
+              "period": "2026-10",
+              "value": 144,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            },
+            "yearAgo": {
+              "period": "2025-11",
+              "value": 41,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            }
+          },
+          {
+            "key": "unemployment",
+            "label": "失业率",
+            "unit": "percent",
+            "actual": 4,
+            "previous": {
+              "period": "2026-10",
+              "value": 4.1,
+              "source": "https://fred.stlouisfed.org/series/UNRATE"
+            },
+            "yearAgo": {
+              "period": "2025-11",
+              "value": 4.5,
+              "source": "https://fred.stlouisfed.org/series/UNRATE"
+            }
+          },
+          {
+            "key": "payroll-yoy",
+            "label": "非农就业总量同比",
+            "unit": "percent",
+            "actual": 0.5,
+            "previous": {
+              "period": "2026-10",
+              "value": 0.5,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            },
+            "yearAgo": {
+              "period": "2025-11",
+              "value": 0.2,
+              "source": "https://fred.stlouisfed.org/series/PAYEMS"
+            }
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "id": "auction10:2026-12-08:91282CRX1",
+      "kind": "auction10",
+      "period": "2026-12-08",
+      "at": "2026-12-08T18:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "91282CRX1",
+      "result": null
+    },
+    {
+      "id": "fomc:2026-12-09",
+      "kind": "fomc",
+      "period": "2026-12-09",
+      "at": "2026-12-09T19:00:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "result": null
+    },
+    {
+      "id": "cpi:2026-11",
+      "kind": "cpi",
+      "period": "2026-11",
+      "at": "2026-12-10T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "auction30:2026-12-10:912810UY2",
+      "kind": "auction30",
+      "period": "2026-12-10",
+      "at": "2026-12-10T18:00:00.000Z",
+      "timing": "bid-close",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "releaseUrl": null,
+      "ref": "912810UY2",
+      "result": null
+    },
+    {
+      "id": "pce:2026-11",
+      "kind": "pce",
+      "period": "2026-11",
+      "at": "2026-12-23T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "result": null
+    },
+    {
+      "id": "jobs:2026-12",
+      "kind": "jobs",
+      "period": "2026-12",
+      "at": "2027-01-08T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2026-12",
+      "kind": "cpi",
+      "period": "2026-12",
+      "at": "2027-01-13T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-01-27",
+      "kind": "fomc",
+      "period": "2027-01-27",
+      "at": "2027-01-27T19:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20270127a.htm",
+      "result": null
+    },
+    {
+      "id": "pce:2026-12",
+      "kind": "pce",
+      "period": "2026-12",
+      "at": "2027-01-28T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-december-2026",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-01",
+      "kind": "jobs",
+      "period": "2027-01",
+      "at": "2027-02-05T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-01",
+      "kind": "cpi",
+      "period": "2027-01",
+      "at": "2027-02-11T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "pce:2027-01",
+      "kind": "pce",
+      "period": "2027-01",
+      "at": "2027-02-25T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-january-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-02",
+      "kind": "jobs",
+      "period": "2027-02",
+      "at": "2027-03-05T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-02",
+      "kind": "cpi",
+      "period": "2027-02",
+      "at": "2027-03-10T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-03-17",
+      "kind": "fomc",
+      "period": "2027-03-17",
+      "at": "2027-03-17T18:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20270317a.htm",
+      "result": null
+    },
+    {
+      "id": "pce:2027-02",
+      "kind": "pce",
+      "period": "2027-02",
+      "at": "2027-03-31T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-february-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-03",
+      "kind": "jobs",
+      "period": "2027-03",
+      "at": "2027-04-02T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-03",
+      "kind": "cpi",
+      "period": "2027-03",
+      "at": "2027-04-13T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-04-28",
+      "kind": "fomc",
+      "period": "2027-04-28",
+      "at": "2027-04-28T18:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20270428a.htm",
+      "result": null
+    },
+    {
+      "id": "pce:2027-03",
+      "kind": "pce",
+      "period": "2027-03",
+      "at": "2027-04-29T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-march-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-04",
+      "kind": "jobs",
+      "period": "2027-04",
+      "at": "2027-05-07T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-04",
+      "kind": "cpi",
+      "period": "2027-04",
+      "at": "2027-05-12T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "pce:2027-04",
+      "kind": "pce",
+      "period": "2027-04",
+      "at": "2027-05-27T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-april-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-05",
+      "kind": "jobs",
+      "period": "2027-05",
+      "at": "2027-06-04T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-06-09",
+      "kind": "fomc",
+      "period": "2027-06-09",
+      "at": "2027-06-09T18:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20270609a.htm",
+      "result": null
+    },
+    {
+      "id": "cpi:2027-05",
+      "kind": "cpi",
+      "period": "2027-05",
+      "at": "2027-06-10T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "pce:2027-05",
+      "kind": "pce",
+      "period": "2027-05",
+      "at": "2027-06-25T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-may-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-06",
+      "kind": "jobs",
+      "period": "2027-06",
+      "at": "2027-07-02T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-06",
+      "kind": "cpi",
+      "period": "2027-06",
+      "at": "2027-07-14T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-07-28",
+      "kind": "fomc",
+      "period": "2027-07-28",
+      "at": "2027-07-28T18:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20270728a.htm",
+      "result": null
+    },
+    {
+      "id": "pce:2027-06",
+      "kind": "pce",
+      "period": "2027-06",
+      "at": "2027-07-29T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-june-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-07",
+      "kind": "jobs",
+      "period": "2027-07",
+      "at": "2027-08-06T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-07",
+      "kind": "cpi",
+      "period": "2027-07",
+      "at": "2027-08-11T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "pce:2027-07",
+      "kind": "pce",
+      "period": "2027-07",
+      "at": "2027-08-25T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-july-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-08",
+      "kind": "jobs",
+      "period": "2027-08",
+      "at": "2027-09-03T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-08",
+      "kind": "cpi",
+      "period": "2027-08",
+      "at": "2027-09-14T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-09-15",
+      "kind": "fomc",
+      "period": "2027-09-15",
+      "at": "2027-09-15T18:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20270915a.htm",
+      "result": null
+    },
+    {
+      "id": "pce:2027-08",
+      "kind": "pce",
+      "period": "2027-08",
+      "at": "2027-09-30T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-august-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-09",
+      "kind": "jobs",
+      "period": "2027-09",
+      "at": "2027-10-08T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-09",
+      "kind": "cpi",
+      "period": "2027-09",
+      "at": "2027-10-14T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-10-27",
+      "kind": "fomc",
+      "period": "2027-10-27",
+      "at": "2027-10-27T18:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20271027a.htm",
+      "result": null
+    },
+    {
+      "id": "pce:2027-09",
+      "kind": "pce",
+      "period": "2027-09",
+      "at": "2027-10-28T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-september-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-10",
+      "kind": "jobs",
+      "period": "2027-10",
+      "at": "2027-11-05T12:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-10",
+      "kind": "cpi",
+      "period": "2027-10",
+      "at": "2027-11-10T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "fomc:2027-11-17",
+      "kind": "fomc",
+      "period": "2027-11-17",
+      "at": "2027-11-17T19:00:00.000Z",
+      "timing": "usual",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "releaseUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20271117a.htm",
+      "result": null
+    },
+    {
+      "id": "pce:2027-10",
+      "kind": "pce",
+      "period": "2027-10",
+      "at": "2027-11-24T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-october-2027",
+      "result": null
+    },
+    {
+      "id": "jobs:2027-11",
+      "kind": "jobs",
+      "period": "2027-11",
+      "at": "2027-12-03T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "cpi:2027-11",
+      "kind": "cpi",
+      "period": "2027-11",
+      "at": "2027-12-10T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "releaseUrl": null,
+      "result": null
+    },
+    {
+      "id": "pce:2027-11",
+      "kind": "pce",
+      "period": "2027-11",
+      "at": "2027-12-22T13:30:00.000Z",
+      "timing": "release",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "releaseUrl": "https://www.bea.gov/news/2027/personal-income-and-outlays-november-2027",
+      "result": null
+    }
+  ],
+  "seedSourceAsOf": "2026-12-08",
+  "checkedAt": "2026-12-07T21:39:06.448Z",
+  "calendarCheckedAt": "2026-12-07T21:39:06.448Z",
+  "calendarHealth": {
+    "bls": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": false,
+      "lastGoodAt": null
+    },
+    "bea": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z"
+    },
+    "fed": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z"
+    },
+    "treasury": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z"
+    }
+  },
+  "dataHealth": {
+    "jobs": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z",
+      "pending": 0
+    },
+    "cpi": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z",
+      "pending": 0
+    },
+    "fomc": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z",
+      "pending": 0
+    },
+    "auction10": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z",
+      "pending": 0
+    },
+    "auction30": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z",
+      "pending": 0
+    },
+    "pce": {
+      "attemptedAt": "2026-12-07T21:39:06.448Z",
+      "ok": true,
+      "lastGoodAt": "2026-12-07T21:39:06.448Z",
+      "pending": 0
+    }
+  }
+}

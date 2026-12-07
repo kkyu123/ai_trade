@@ -1,0 +1,65 @@
+.macro-shell{max-width:79rem;padding-bottom:2rem}
+.macro-heading{display:flex;justify-content:space-between;align-items:end;gap:1.25rem;margin-bottom:1.4rem}
+.macro-controls{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.macro-timezone{display:inline-flex;align-items:center;gap:.42rem;font-size:.875rem;color:#d5dfeb;background:#152132;padding:.42rem .68rem;border:1px solid var(--stroke);border-radius:.55rem;white-space:nowrap}
+.macro-timezone span{color:var(--amber);font-size:1.06em}
+.macro-warning{margin-bottom:.8rem}
+.macro-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(21rem,.9fr);gap:1.75rem;padding:1.5rem clamp(1.1rem,3vw,2rem);border:1px solid #574935;border-radius:var(--radius);background:linear-gradient(119deg,#2c2724,#182332 70%);overflow:hidden}
+.macro-hero::after{content:"";position:absolute;z-index:-1;inset:0 0 0 60%;opacity:.2;background:repeating-linear-gradient(118deg,transparent 0 22px,#574935 22px 23px);pointer-events:none}
+.macro-hero h2{font-size:clamp(1.37rem,2.35vw,2.1rem);font-weight:660;line-height:1.23}
+.macro-hero-when{color:#f2d39e;font-weight:650;font-variant-numeric:tabular-nums;margin-top:.5rem}
+.macro-hero-context{max-width:35rem;margin:.62rem 0 .6rem}
+.macro-hero-event a{font-size:.875rem}
+.macro-hero-timer{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.macro-timer-label{font-size:.875rem;font-weight:650;color:#f2d39e;margin-bottom:.46rem}
+.macro-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.48rem;max-width:25rem}
+.macro-segment{min-width:0;display:grid;justify-items:center;background:#101a29;border:1px solid #4d4942;border-radius:.62rem;padding:.39rem .19rem .36rem}
+.macro-segment strong{font:650 clamp(1.42rem,2.7vw,2.15rem)/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;font-variant-numeric:tabular-nums}
+.macro-segment small{font-size:.84rem;color:#b4c2d0}
+.macro-snapshot{font-size:.875rem;margin-top:.57rem}
+.macro-filter-bar,.macro-filters{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.macro-filter-bar{justify-content:space-between;margin:1.2rem 0 .94rem}
+.macro-filter{min-height:2.42rem;padding:.34rem .72rem;background:#142031;border:1px solid #334356;border-radius:.52rem;color:#cbd9e8;font-size:.875rem;line-height:1.22}
+.macro-filter[aria-pressed=true]{background:#233846;border-color:#5caa9e;color:#e7fff9}
+.macro-filter:hover:not([aria-pressed=true]){background:#1b2a3d}
+.macro-grid{display:grid;grid-template-columns:minmax(20rem,.97fr) minmax(0,1.55fr);gap:1rem;align-items:start}
+.macro-panel{padding:1.1rem;min-width:0}
+.macro-panel-head{display:flex;justify-content:space-between;align-items:end;gap:.7rem;margin-bottom:.88rem}
+.macro-panel-head h2{white-space:normal}
+.macro-panel-head .eyebrow{margin:0 0 .2rem}
+.macro-agenda{margin:0;padding:0;list-style:none;display:grid;gap:.48rem}
+.macro-agenda>li{min-width:0}
+.macro-event{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.77rem;align-items:start;padding:.55rem;background:#111b29;border:1px solid #29394b;border-radius:.63rem}
+.macro-event-clock{display:grid;text-align:center;font-variant-numeric:tabular-nums;line-height:1.32;border-right:1px solid #303d4b;padding:.21rem .3rem .21rem 0}
+.macro-event-clock strong{color:#f2d098;font-size:1.07rem}
+.macro-event-clock span{font-size:.875rem;color:#c2d0dd}
+.macro-event-info{display:grid;gap:.19rem;min-width:0}
+.macro-event-name{font-weight:650;font-size:1rem;line-height:1.38}
+.macro-event-meta,.macro-release-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .55rem;font-size:.875rem;color:#bac7d5}
+.macro-event-meta a{font-size:.875rem}
+.macro-category{font-size:.875rem;line-height:1.3;color:#a5e6da}
+.macro-event-wait{color:#f2cb86}
+.macro-results{display:grid;gap:.58rem}
+.macro-result{background:#111a28;border:1px solid #314155;border-radius:.68rem;min-width:0}
+.macro-result[open]{border-color:#46616e}
+.macro-result summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.66rem .78rem;cursor:pointer;list-style:none}
+.macro-result summary::-webkit-details-marker{display:none}
+.macro-result summary::after{content:"+";font-size:1.25rem;line-height:1;color:#9adacb;font-weight:600}
+.macro-result[open] summary::after{content:"−"}
+.macro-result summary:hover{background:#172434;border-radius:.68rem}
+.macro-result-title{font-weight:650;display:block}
+.macro-result-body{padding:0 .78rem .75rem;min-width:0}
+.macro-metrics{display:grid;gap:.63rem;margin:.28rem 0 .58rem}
+.macro-metric{border-top:1px solid #2b394b;padding-top:.52rem}
+.macro-metric-label{font-size:.875rem;font-weight:650;color:#e4ebf3}
+.macro-cells{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,1fr);gap:.45rem;margin-top:.38rem}
+.macro-cell{min-width:0;background:#182437;border:1px solid #263750;border-radius:.47rem;padding:.39rem .45rem}
+.macro-cell:first-child{background:#1b3436;border-color:#35605d}
+.macro-cell dt{font-size:.83rem;color:#b7c5d3;line-height:1.3}
+.macro-cell dd{font-size:1rem;font-weight:660;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.35;margin:.15rem 0}
+.macro-cell:first-child dd{color:#b5f0e1}
+.macro-cell small{display:block;font-size:.78rem;line-height:1.3;color:#abbcd0}
+.macro-footnote{margin-top:.76rem;line-height:1.44}
+.macro-footer{border-top:1px solid var(--stroke);padding:1rem 0 .45rem;margin-top:1rem;font-size:.875rem}
+@media(max-width:59rem){.macro-grid{grid-template-columns:1fr}.macro-hero{grid-template-columns:minmax(0,1.1fr) minmax(15rem,.9fr);gap:1rem}.macro-clock{max-width:100%}}
+@media(max-width:43rem){.top-inner{min-width:0;grid-template-columns:minmax(0,1fr)}.main-nav{min-width:0;max-width:100%;flex-wrap:wrap;overflow:visible;gap:0 .65rem}.main-nav a{min-height:2.05rem;padding:0;font-size:.875rem}.macro-heading{display:grid;gap:.76rem}.macro-hero{grid-template-columns:1fr}.macro-hero::after{inset:0 0 0 58%}.macro-hero-context{font-size:.875rem}.macro-panel{padding:.82rem}.macro-cells{grid-template-columns:1fr 1fr}.macro-controls{gap:.52rem}.macro-event{grid-template-columns:4.55rem minmax(0,1fr);gap:.55rem}}

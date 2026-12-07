@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1420">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="黄金宏观日历：非农、CPI、PCE、美联储利率和美债拍卖，查看北京时间倒计时及官方公布值。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'">
+  <title>黄金宏观日历 · AI Trade</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./gold-macro.css">
+  <script type="module" src="./gold-macro.js"></script>
+</head>
+<body>
+  <a class="skip" href="#macro-main">跳到主要内容</a>
+  <header class="topbar"><div class="top-inner">
+    <a href="./index.html" class="brand"><img src="./mark.svg" alt="" width="38" height="38"><span><strong>AI Trade</strong><small>交易研究台</small></span></a>
+    <nav class="main-nav" aria-label="工作台">
+      <a href="./index.html#market">行情总览</a><a href="./gold-macro.html" aria-current="page">黄金日历</a><a href="./healthcare.html">AI 医疗</a>
+      <a href="./index.html#replay">策略回放</a><a href="./index.html#risk">风险测算</a><a href="./guide.html#gold-macro">使用手册</a>
+    </nav>
+  </div></header>
+  <main class="shell macro-shell" id="macro-main">
+    <div class="macro-heading">
+      <div>
+        <p class="eyebrow warm">XAUUSDT · ECONOMIC CALENDAR</p>
+        <h1>黄金宏观日历</h1>
+        <p class="lead muted">提前看发布时间，到点核对官方结果，再和上期与上年可比期比较。</p>
+      </div>
+      <div class="macro-controls">
+        <span class="macro-timezone"><span aria-hidden="true">◷</span> 北京时间 UTC+8</span>
+        <button class="button secondary sm" id="macro-reload" type="button">检查更新</button>
+      </div>
+    </div>
+    <noscript><p class="notice warn">倒计时和自动检查需启用 JavaScript。<a href="./data/gold-macro.json">查看带时间的备份数据</a>。</p></noscript>
+    <div id="macro-warning" class="notice warn macro-warning" hidden></div>
+    <section class="macro-hero" aria-labelledby="macro-next-title">
+      <div class="macro-hero-event">
+        <p class="eyebrow warm">UP NEXT</p>
+        <h2 id="macro-next-title">下一项官方事件</h2>
+        <p class="macro-hero-when" id="macro-next-when">正在读取发布时间…</p>
+        <p class="muted macro-hero-context" id="macro-next-impact"></p>
+        <a id="macro-next-link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer" hidden>查看官方日程</a>
+      </div>
+      <div class="macro-hero-timer">
+        <p class="macro-timer-label" id="macro-timer-label">距离公布</p>
+        <div class="macro-clock" id="macro-clock" role="timer" aria-live="off" aria-label="下一项事件倒计时">
+          <div class="macro-segment"><strong data-count="0">—</strong><small>天</small></div>
+          <div class="macro-segment"><strong data-count="1">—</strong><small>时</small></div>
+          <div class="macro-segment"><strong data-count="2">—</strong><small>分</small></div>
+          <div class="macro-segment"><strong data-count="3">—</strong><small>秒</small></div>
+        </div>
+        <p class="muted macro-snapshot" id="macro-state" role="status" aria-live="polite">正在读最近一次官方数据检查…</p>
+      </div>
+    </section>
+    <div class="macro-filter-bar">
+      <div id="macro-filters" class="macro-filters" role="group" aria-label="按数据类型筛选"></div>
+      <span class="muted small" id="macro-selection" aria-live="polite"></span>
+    </div>
+    <div class="macro-grid">
+      <section class="panel macro-panel" aria-labelledby="macro-agenda-title">
+        <header class="macro-panel-head">
+          <div><p class="eyebrow subdued">SCHEDULE</p><h2 id="macro-agenda-title">未来日程</h2></div>
+          <span class="muted small" id="macro-agenda-count">未来 90 天</span>
+        </header>
+        <ul id="macro-agenda" class="macro-agenda"><li class="muted">等待官方日程…</li></ul>
+        <p class="muted small macro-footnote">美债倒计时到竞标截止，结果随后发布；未公告的拍卖不预填时间。</p>
+        <p class="muted small macro-footnote" id="macro-bls-note" hidden></p>
+      </section>
+      <section class="panel macro-panel" aria-labelledby="macro-results-title">
+        <header class="macro-panel-head">
+          <div><p class="eyebrow subdued">RELEASES</p><h2 id="macro-results-title">已公布与历史对比</h2></div>
+          <a href="./guide.html#gold-macro" class="small">查看口径</a>
+        </header>
+        <div id="macro-results" class="macro-results"><p class="muted">等待读取已公布数据…</p></div>
+        <p class="muted small macro-footnote">“同比”按上年可比期核对。利率的差用 bp，通胀和失业率的差用百分点；缺少官方基数则留空。</p>
+      </section>
+    </div>
+    <footer class="macro-footer muted">
+      <p>只读公开数据，价格与政策数据分开。查看官方来源、发布时间和修订口径，再判断美元、实际利率与黄金是否同步。</p>
+    </footer>
+  </main>
+</body>
+</html>

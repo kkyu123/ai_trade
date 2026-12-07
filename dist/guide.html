@@ -17,7 +17,7 @@
     <div class="top-inner">
       <a href="./index.html" class="brand"><img src="./mark.svg" alt="" width="38" height="38"><span><strong>AI Trade</strong><small>交易研究台</small></span></a>
       <nav class="main-nav" aria-label="工作台">
-        <a href="./index.html#market">行情总览</a><a href="./healthcare.html">AI 医疗</a><a href="./index.html#replay">策略回放</a><a href="./index.html#risk">风险测算</a>
+        <a href="./index.html#market">行情总览</a><a href="./gold-macro.html">黄金日历</a><a href="./healthcare.html">AI 医疗</a><a href="./index.html#replay">策略回放</a><a href="./index.html#risk">风险测算</a>
         <a href="./guide.html" aria-current="page">使用手册</a>
       </nav>
       <div class="local-badge"><span></span> 浏览器本地计算</div>
@@ -34,7 +34,7 @@
         <h2>目录</h2>
         <nav>
           <a href="#start">第一次使用</a><a href="#online">自动行情</a><a href="#alerts">异动与新闻规则</a><a href="#import">行情文件格式</a>
-          <a href="#market">读图与数据核对</a><a href="#healthcare">AI 医疗观察</a><a href="#replay">策略回放</a>
+          <a href="#market">读图与数据核对</a><a href="#gold-macro">黄金宏观日历</a><a href="#healthcare">AI 医疗观察</a><a href="#replay">策略回放</a>
           <a href="#risk">单笔风险测算</a><a href="#study">原项目与黄金案例</a>
           <a href="#checklist">转到交易平台前</a><a href="#support">排错与本地运行</a>
         </nav>
@@ -73,6 +73,16 @@
             <li><strong>怎么用：</strong>规避跳空和追价。上破站稳、回踩守住才进入多头观察；下破后反抽不过才进入空头观察。收回区间就是对应方向的失效；未确认就观望。换算实际盘口点差、滑点、手续费与永续资金费，再看目标价能否覆盖这些成本。</li>
           </ul>
           <p class="notice">网站开着时显示行情与规则状态。后台定时检查或消息提醒由启用的 Codex 任务负责，网站本身不发站外推送，也不下单。</p>
+        </section>
+        <section id="gold-macro" class="panel">
+          <h2>黄金宏观日历：公布前后怎么查</h2>
+          <ol>
+            <li>打开<a href="./gold-macro.html">黄金日历</a>，按就业、通胀、利率、美债筛选。大卡显示下一项事件的北京时间倒计时；美东时间随夏令时换算。美联储决议和国债拍卖分开列，后者倒计时到竞标截止，不等于结果发布。</li>
+            <li>到点未收到当期数据时保留「等待官源」。检查使用 BLS、BEA、美联储、财政部和 FRED 的公开数据。页面打开时自动检查，也可以点「检查更新」；官网处理或发布有延迟时，不用前值替代实际值。“采集”是同步时刻，不是市场首次获知时刻。</li>
+            <li>在「已公布与历史对比」展开每项。非农新增是两个月季调就业总量之差（千人），另列就业总量同比。CPI 同比按未季调指数计算；PCE 用 BEA 公布值或同口径价格指数。两期通胀率、失业率之间的差用百分点。</li>
+            <li>联邦基金目标区间比上一次决议及上年同日已知的最近一次决议；国债比此前同期限拍卖及上年同月同期限拍卖，排除通胀保值债券。利率和得标收益率的差用基点（100 bp = 1 个百分点）。缺少可比期时留空。</li>
+            <li>往期比较来自同步时可用的官方修订数据，不代表当时的首发值。临时改期以官方日历为准；财报和交易异动提醒规则不因这个模块改变。</li>
+          </ol>
         </section>
         <section id="healthcare" class="panel">
           <h2>AI 医疗观察：按日检查</h2>

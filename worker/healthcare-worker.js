@@ -10,6 +10,7 @@ const CONTRACT={version:1,timezone:'Asia/Shanghai',quoteSource:'Yahoo Finance 1d
 const commonHeaders={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const json=(obj,status=200,head=false)=>new Response(head?null:JSON.stringify(obj),{status,
   headers:{...commonHeaders,'Content-Type':'application/json; charset=utf-8'}});
+const goldMacroService=createGoldMacroService(GoldMacro);
 
 async function refreshHealthQuote(symbol,now) {
   for(const host of ['query1.finance.yahoo.com','query2.finance.yahoo.com']) {
@@ -78,6 +79,7 @@ async function writeHealthState(request,bucket) {
 const assetType={html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',json:'application/json'};
 export default {async fetch(request,env) {
   const {pathname}=new URL(request.url), get=request.method==='GET'||request.method==='HEAD', head=request.method==='HEAD';
+  if(pathname==='/api/gold-macro') return goldMacroService.route(request,{bucket:env.BUCKET,seed:GOLD_MACRO_SEED});
   if(pathname==='/api/healthcare/contract'&&get) return json(CONTRACT,200,head);
   if(pathname==='/api/healthcare') {
     if(!env.BUCKET) return json({error:'snapshot storage not bound'},503,head);
