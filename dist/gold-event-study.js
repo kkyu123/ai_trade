@@ -1,5 +1,6 @@
 import { GoldMacro as G } from './gold-macro-core.js';
 import { GOLD_EVENT_RULES as R, goldEventArchiveRows, goldEventAssess, goldEventClassify, goldEventKlineUrl, goldEventPrices, goldEventValues, goldEventWindow } from './gold-event-study-core.js';
+import { goldEventImpact, paintGoldEventImpact } from './gold-event-impact.js';
 
 const $=id=>document.getElementById('macro-signal-'+id);
 const pcts=(v,digits=2)=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(digits)+'%':'—';
@@ -43,11 +44,12 @@ const reason={
   supported:'数据、首 15 分钟走势和历史表现均达标。'
 };
 
-export function attachGoldEventStudy(clock){
+export function attachGoldEventStudy(clock,onImpactChange=()=>{}){
   const select=$('event'), badge=$('badge'), name=$('name'), why=$('reason'), stats=$('stats'), sources=$('sources');
   const historyNote=$('history-note'), historyRows=$('rows');
   let events=[], group='all', selected='', archive=[], archiveState='loading', generatedAt=null, records=[], fresh=false;
-  let optionsStamp='', drawStamp='', revision=0, pending=0;
+  let optionsStamp='', drawStamp='', revision=0, pending=0, impactRevision=-1, notifiedImpactRevision=-1;
+  let impactPrices=new Map(), impactHistory=[];
   const quotes=new Map();
   const autoLabel='自动：跟随当前或下一项';
   const atOf=e=>Date.parse(e.at);
@@ -79,7 +81,23 @@ export function attachGoldEventStudy(clock){
     tick();
   }
   const quoteKey=(e,complete)=>e.at+'|'+(complete?'exit':'confirm');
-  function ensureQuote(e,now,complete){
+  function impactPrice(e){
+    return e.archived?.price??e.price??quotes.get(quoteKey(e,true))?.price??quotes.get(quoteKey(e,false))?.price??null;
+  }
+  function impact(e,now=clock()){
+    if(impactRevision!==revision){
+      impactRevision=revision;
+      impactHistory=records.flatMap(row=>{
+        const price=impactPrice(row);
+        return price?[{id:row.id,kind:row.kind,at:row.at,price}]:[];
+      });
+      impactPrices=new Map(impactHistory.map(row=>[row.id,row]));
+    }
+    const row=impactPrices.get(e.id);
+    const result=goldEventImpact(e,{now,history:impactHistory,price:row&&atOf(row)===atOf(e)?row.price:null});
+    return result.source==='thin'&&archiveState==='loading'?{...result,source:'loading',label:'读取历史波动…'}:result;
+  }
+  function ensureQuote(e,now,complete,retry=complete?90_000:11_000){
     const w=goldEventWindow(e.at), key=quoteKey(e,complete), q=quotes.get(key);
     if(!w||q?.price||q?.pending||q?.retryAt>now||pending>=4)return;
     const until=complete?w.exit:w.confirm;
@@ -97,7 +115,7 @@ export function attachGoldEventStudy(clock){
         }
         if(complete&&!price?.complete)price=null;
       }catch{}
-      quotes.set(key,{price,source:url,retryAt:clock()+(complete?90_000:11_000)});
+      quotes.set(key,{price,source:url,retryAt:clock()+retry});
       pending--;revision++;tick();
     })();
   }
@@ -131,7 +149,7 @@ export function attachGoldEventStudy(clock){
     selected=id;drawStamp='';tick();
     if(focus)select.focus();
   }
-  function buildRows(h,matchedSide){
+  function buildRows(h,matchedSide,now){
     const matches=new Set(h.matches.map(e=>e.id));
     if(!h.rows.length){historyRows.replaceChildren(el('p','当前没有已核验的同类价格窗口。','muted small'));return;}
     const table=el('table');table.setAttribute('aria-label','同类宏观事件的黄金永续历史走势');
@@ -146,8 +164,10 @@ export function attachGoldEventStudy(clock){
       const when=el('td');
       const replay=el('button',G.formatBj(e.at,true),'macro-signal-replay');replay.type='button';
       replay.addEventListener('click',()=>choose(e.id,true));when.append(replay);
+      const firstMove=el('td',null,'macro-impact-table-cell'), value=el('span',pcts(e.price.first15Pct)), marker=el('span',null,'macro-impact-slot');
+      firstMove.append(value,marker);paintGoldEventImpact(null,marker,goldEventImpact(e,{now,price:e.price}),{compact:true});
       tr.append(when,el('td',e.eligible?side(goldEventClassify(e.kind,e.values).side):'仅参考'),
-        el('td',pcts(e.price.first15Pct)),el('td',pcts(e.price.holdPct)),
+        firstMove,el('td',pcts(e.price.holdPct)),
         el('td',matched?pcts(matchedSide*e.price.holdPct-R.roundTripCostPct):'—'));
       body.append(tr);
     }
@@ -171,12 +191,19 @@ export function attachGoldEventStudy(clock){
     if(summary.reason==='supported'&&historyReady&&!past)message+=' 仅到 '+G.formatBj(w.entry).slice(-5)+'（北京时间）。';
     if(summary.reason==='supported'&&historyReady&&past)message='当时满足'+side(summary.side)+'条件；不是当前信号。';
     if(summary.reason==='supported'&&!historyReady)message='历史库尚未核验，暂不判方向。';
-    if(past&&summary.reason!=='supported')message='已过实时判断窗口。'+(message??'');
+    if(past&&summary.reason!=='supported'){
+      const hadSignalInputs=Boolean(row?.eligible||observed)&&Number.isFinite(price?.first15Pct)&&summary.macro.side!==null;
+      message=(hadSignalInputs?'当时按规则观望。':'已过实时判断窗口。')+(message??'');
+    }
     text(why,message??'观望，等待可核验的数据。');
     const h=summary.history, primary=values[0];
+    const reaction=metric((e.kind.startsWith('auction')?'截止后':'公布后')+'首 15 分钟 · XAUUSDT',pcts(price?.first15Pct),
+      price?(summary.macro.side?'数据指向'+side(summary.macro.side)+' · 同向确认阈值 0.10%':'收盘对比事件前一根 K 线'):'只读币安完整收盘 K 线');
+    const reactionBadge=el('span',null,'macro-impact-slot');reaction.append(reactionBadge);
+    paintGoldEventImpact(reaction,reactionBadge,impact(e,now),{compact:true});
     const cards=[metric('公布值 / 上期',primary?format(primary.key,primary.actual)+' / '+format(primary.key,primary.previous):'—',
       values.map(v=>fields[v.key]+(v.key==='cover'?' '+format(v.key,v.actual)+' / '+format(v.key,v.previous):'')).join(' · ')||'等待官方可比值'),
-    metric('首 15 分钟 · XAUUSDT',pcts(price?.first15Pct),price?(summary.macro.side?'数据指向'+side(summary.macro.side)+' · 同向确认阈值 0.10%':'收盘对比公布前一根 K 线'):'只读币安完整收盘 K 线'),
+    reaction,
     metric('同类同向样本',historyReady?h.n+' / '+h.available+' 次':'—',historyReady?(summary.macro.side?'至少 5 次才进入判断':'数据方向未确认时只看原始历史'):'历史库'+(archiveState==='loading'?'加载中':'暂未连接')),
     metric('历史净胜率 / 中位数',h.n?Math.round(h.winRate*100)+'% / '+pcts(h.medianNet):'—',h.n?'成本压力测试 0.30%：'+pcts(h.stressMedian):'净胜率至少 70%，两个成本假设下的中位收益均须为正')];
     if(past&&price?.complete)cards.push(metric('本次复盘 · 随后 60 分钟',pcts(price.holdPct),'第 20 分钟开盘 → 第 80 分钟收盘，未扣成本'));
@@ -185,9 +212,9 @@ export function attachGoldEventStudy(clock){
       external(e.calendar,'官方时间'),external(row?.priceSource??q?.source,'币安价格数据',true),
       observed?el('span','官方值记录于 '+G.formatBj(observed.syncedAt,true)+' 北京时间'):null].filter(Boolean));
     sources.hidden=!sources.childElementCount;
-    text(historyNote,(e.kind.startsWith('auction')?'旧拍卖只有可核验的竞标截止时间，价格只作参考，不计入方向样本。 ':'回放只用本事件前已完成的价格窗口；高亮为同类、同向且价格已确认的样本。 ')+
+    text(historyNote,(e.kind.startsWith('auction')?'旧拍卖只有可核验的竞标截止时间，价格只作参考，不计入方向样本。 ':'回放只用本事件前已完成的价格窗口；绿色行表示同类、同向且价格已确认的样本。 ')+
       (generatedAt?'预载档案 '+archive.length+' 次 · 更新于 '+G.formatBj(generatedAt,true)+' 北京时间。':''));
-    buildRows(h,summary.macro.side);
+    buildRows(h,summary.macro.side,now);
   }
   function tick(){
     const now=clock();
@@ -202,6 +229,13 @@ export function attachGoldEventStudy(clock){
       else if(now>=w.confirm)ensureQuote(e,now,false);
     }
     for(const peer of peers.filter(x=>eligible(x,now)&&!x.price&&!x.archived).slice(-8).reverse())ensureQuote(peer,now,true);
+    // Fill missing observed moves for recent calendar rows without fetching an entire new archive.
+    if(archiveState!=='loading')for(const recent of records.filter(row=>row.result&&now-atOf(row)<=45*86_400_000&&
+      (goldEventWindow(row.at)?.confirm??Infinity)<=now&&!impactPrice(row)).slice(-6).reverse()){
+      if(quotes.get(quoteKey(recent,true))?.pending)continue;
+      ensureQuote(recent,now,false,120_000);
+    }
+    if(notifiedImpactRevision!==revision){notifiedImpactRevision=revision;onImpactChange(now);}
     const phase=w?[w.at,w.confirm,w.entry,w.exit].filter(t=>now>=t).length:-1;
     const stamp=(e?.id??'')+'|'+phase+'|'+revision;
     if(drawStamp===stamp)return;
@@ -213,5 +247,5 @@ export function attachGoldEventStudy(clock){
     events=list;fresh=online;if(group!==filter)selected='';group=filter;rebuild();tick();
   }
   void loadArchive();
-  return {update,tick,choose};
+  return {update,tick,choose,impact};
 }

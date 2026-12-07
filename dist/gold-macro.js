@@ -1,9 +1,11 @@
 import { GoldMacro as G } from './gold-macro-core.js';
 import { attachGoldEventStudy } from './gold-event-study.js';
+import { paintGoldEventImpact } from './gold-event-impact.js';
 
 const $=id=>document.getElementById(id);
 const nodes={
   title:$('macro-next-title'),when:$('macro-next-when'),impact:$('macro-next-impact'),link:$('macro-next-link'),
+  hero:$('macro-next'),heroVolatility:$('macro-next-volatility'),
   clock:$('macro-clock'),label:$('macro-timer-label'),state:$('macro-state'),warning:$('macro-warning'),filters:$('macro-filters'),
   selection:$('macro-selection'),agenda:$('macro-agenda'),count:$('macro-agenda-count'),bls:$('macro-bls-note'),results:$('macro-results'),reload:$('macro-reload')
 };
@@ -11,12 +13,20 @@ const minute=60_000, day=1_440*minute;
 const counts=[...nodes.clock.querySelectorAll('[data-count]')];
 const state={data:null,filter:'all',next:null,loading:false,poll:null,offset:0,fallback:false,expanded:null};
 const safeNow=()=>Date.now()+state.offset;
-const study=attachGoldEventStudy(safeNow);
+let impactTargets=[];
+const study=attachGoldEventStudy(safeNow,paintImpacts);
 function node(tag,cls,text){
   const el=document.createElement(tag);
   if(cls)el.className=cls;
   if(text!==undefined&&text!==null)el.textContent=text;
   return el;
+}
+function paintImpacts(now){
+  for(const {surface,slot,event} of impactTargets)paintGoldEventImpact(surface,slot,event?study.impact(event,now):null);
+}
+function impactSlot(surface,event){
+  const slot=node('span','macro-impact-slot');slot.hidden=true;
+  impactTargets.push({surface,slot,event});return slot;
 }
 function link(url,display){
   const target=G.officialUrl(url);
@@ -82,7 +92,7 @@ function renderAgenda(e,now){
   else if(e.timing==='usual')m.append(node('span',null,'常规时刻'));
   const a=link(e.calendar,'官方日程');
   if(a)m.append(a);
-  info.append(m);place.append(time,info);
+  info.append(m,impactSlot(place,e));place.append(time,info);
   return place;
 }
 function renderRelease(e,index){
@@ -91,8 +101,9 @@ function renderRelease(e,index){
   box.open=state.expanded===null?index===0:state.expanded===e.id;
   const summary=node('summary'), line=node('div','macro-release-meta');
   line.append(category(e),node('span',null,G.formatBj(e.at,true)+' 北京时间'),node('span',null,displayPeriod(e)));
-  const b=node('div');
-  b.append(node('span','macro-result-title',G.topics[e.kind].name),line);
+  const b=node('div','macro-result-main'), title=node('div','macro-impact-heading');
+  title.append(node('span','macro-result-title',G.topics[e.kind].name),impactSlot(box,e));
+  b.append(title,line);
   summary.append(b);box.append(summary);
   const panel=node('div','macro-result-body'), data=node('div','macro-metrics');
   for(const row of e.result.measures??[])data.append(renderMetric(row));
@@ -136,6 +147,7 @@ function render(){
   nodes.bls.hidden=!fallbackBls;
   nodes.bls.textContent='BLS 日程沿用已核验清单；临时改期以官方日程链接为准。';
   const rows=[...pending,...upcoming];
+  impactTargets=[{surface:nodes.hero,slot:nodes.heroVolatility,event:next}];
   nodes.agenda.replaceChildren(...(rows.length?rows.map(e=>renderAgenda(e,now)):[node('li','muted','这个类别暂无已确认日程。')]));
   nodes.results.replaceChildren(...(published.length?published.map(renderRelease):[node('p','muted','暂无已同步的当期官方值。')]));
   study.update(view,state.filter,!state.fallback&&!snap.degraded&&snap.origin==='live');
