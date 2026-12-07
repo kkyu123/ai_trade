@@ -37,7 +37,7 @@ const macroMonthNum = value=>macroMonthIndex.get(String(value).trim().toLowerCas
 const macroMacroDay = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;
 const macroMacroPeriod = /^\d{4}-(?:0[1-9]|1[0-2])(?:-\d{2})?$/;
 const macroValue = v=>typeof v==='number'&&Number.isFinite(v)||Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&Number.isFinite(x))&&v[0]<=v[1];
-const macroOfficialHosts = new Set(['www.bls.gov','blsmon1.bls.gov','api.bls.gov','www.bea.gov','apps.bea.gov','www.federalreserve.gov','www.treasurydirect.gov','api.fiscaldata.treasury.gov','fiscaldata.treasury.gov','fred.stlouisfed.org']);
+const macroOfficialHosts = new Set(['www.bls.gov','blsmon1.bls.gov','api.bls.gov','www.bea.gov','apps.bea.gov','www.federalreserve.gov','www.treasurydirect.gov','api.fiscaldata.treasury.gov','fiscaldata.treasury.gov','fred.stlouisfed.org','alfred.stlouisfed.org']);
 
 function macroOfficialUrl(value) {
   try {

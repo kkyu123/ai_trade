@@ -14,6 +14,7 @@ export function createGoldMacroService(core,{fetcher=globalThis.fetch,clock=Date
     cpi:['CUUR0000SA0','CPIAUCNS'], coreCpi:['CUUR0000SA0L1E','CPILFENS'], cpiSa:['CUSR0000SA0','CPIAUCSL'],
     pce:[null,'PCEPI'], corePce:[null,'PCEPILFE']
   };
+  const studyMetrics={jobs:['net'],cpi:['mom'],pce:['core-pce-mom'],fomc:['fed-range'],auction10:['high-yield','cover'],auction30:['high-yield','cover']};
   const own=(o,k)=>Object.hasOwn(o??{},k);
   const num=v=>typeof v==='number'&&Number.isFinite(v)?v:typeof v==='string'&&/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v.trim())?+v:null;
   const round=(v,d=1)=>v===null?null:+v.toFixed(d);
@@ -304,7 +305,8 @@ export function createGoldMacroService(core,{fetcher=globalThis.fetch,clock=Date
   }
   function targetsFor(events,kind,now,force) {
     return events.filter(e=>e.kind===kind&&Date.parse(e.at)<=now&&now-Date.parse(e.at)<=95*day&&
-      (force||!e.result||e.result.complete===false&&now-Date.parse(e.at)<2*day)).slice(-5);
+      (force||!e.result||e.result.complete===false&&now-Date.parse(e.at)<2*day||
+        now-Date.parse(e.at)<20*minute&&!e.studyObservation)).slice(-5);
   }
   function shouldLane(targets,last,now) {
     if(!targets.length) return false;
@@ -334,11 +336,22 @@ export function createGoldMacroService(core,{fetcher=globalThis.fetch,clock=Date
       }
       calendarCheckedAt=iso(now);
     }
-    events=events.filter(e=>Date.parse(e.at)>=now-95*day&&Date.parse(e.at)<=now+420*day);
+    events=events.filter(e=>{
+      const at=Date.parse(e.at);
+      return at>=now-(e.studyObservation||e.result?370:95)*day&&at<=now+420*day;
+    });
     const checked=await Promise.all(lanes.map(async kind=>{
       const targets=targetsFor(events,kind,now,force);
       if(!targets.length||!force&&!shouldLane(targets,dataHealth[kind],now)) return [];
-      const resolved=(await getLane(ctx,kind,targets,events)).filter(Boolean);
+      const received=(await getLane(ctx,kind,targets,events)).filter(Boolean), observedAt=clock();
+      const resolved=received.map(e=>{
+        const at=Date.parse(e.at);
+        if(e.studyObservation?.at===e.at||e.timing==='usual'||observedAt<at||observedAt>=at+20*minute)return e;
+        const measures=studyMetrics[kind].map(key=>e.result.measures.find(m=>m.key===key));
+        if(measures.some(m=>m?.actual==null||m.previous?.value==null))return e;
+        // Preserve the first timely official observation, even if the calendar result is revised later.
+        return {...e,studyObservation:{at:e.at,syncedAt:iso(observedAt),source:e.result.source,measures}};
+      });
       const latest=targets.at(-1);
       const ok=resolved.some(e=>e.id===latest.id);
       dataHealth[kind]={attemptedAt:iso(now),ok,lastGoodAt:ok?iso(now):dataHealth[kind]?.lastGoodAt??null,pending:targets.length-resolved.length};

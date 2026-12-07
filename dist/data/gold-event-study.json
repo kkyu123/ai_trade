@@ -1,0 +1,1710 @@
+{
+  "version": 1,
+  "ruleVersion": "XAU-E01",
+  "symbol": "XAUUSDT",
+  "generatedAt": "2026-12-07T22:13:24.396Z",
+  "coverage": {
+    "jobs": {
+      "candidates": 12,
+      "withPrice": 12,
+      "withComparableData": 12,
+      "eligible": 12
+    },
+    "cpi": {
+      "candidates": 11,
+      "withPrice": 11,
+      "withComparableData": 10,
+      "eligible": 10
+    },
+    "pce": {
+      "candidates": 11,
+      "withPrice": 11,
+      "withComparableData": 11,
+      "eligible": 11
+    },
+    "fomc": {
+      "candidates": 7,
+      "withPrice": 7,
+      "withComparableData": 7,
+      "eligible": 7
+    },
+    "auction10": {
+      "candidates": 11,
+      "withPrice": 11,
+      "withComparableData": 11,
+      "eligible": 0
+    },
+    "auction30": {
+      "candidates": 11,
+      "withPrice": 11,
+      "withComparableData": 11,
+      "eligible": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "jobs:2025-12",
+      "kind": "jobs",
+      "at": "2026-01-09T13:30:00.000Z",
+      "period": "2025-12",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2025-10-01&coed=2025-12-01&vintage_date=2026-01-09",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-01-09.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 50,
+          "previous": 56
+        }
+      ],
+      "price": {
+        "base": 4467.81,
+        "confirmed": 4481.74,
+        "entry": 4478.99,
+        "exit": 4483.27
+      }
+    },
+    {
+      "id": "auction10:2026-01-12:91282CPJ4",
+      "kind": "auction10",
+      "at": "2026-01-12T18:00:00.000Z",
+      "period": "2026-01-12",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-01-12.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.173,
+          "previous": 4.175
+        },
+        {
+          "key": "cover",
+          "actual": 2.55,
+          "previous": 2.55
+        }
+      ],
+      "price": {
+        "base": 4616.76,
+        "confirmed": 4609,
+        "entry": 4602.52,
+        "exit": 4614.7
+      }
+    },
+    {
+      "id": "cpi:2025-12",
+      "kind": "cpi",
+      "at": "2026-01-13T13:30:00.000Z",
+      "period": "2025-12",
+      "eligible": false,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2025-10-01&coed=2025-12-01&vintage_date=2026-01-13",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-01-13.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.3,
+          "previous": null
+        }
+      ],
+      "price": {
+        "base": 4603.73,
+        "confirmed": 4618.59,
+        "entry": 4618.34,
+        "exit": 4634.46
+      }
+    },
+    {
+      "id": "auction30:2026-01-13:912810UP1",
+      "kind": "auction30",
+      "at": "2026-01-13T18:00:00.000Z",
+      "period": "2026-01-13",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-01-13.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.825,
+          "previous": 4.773
+        },
+        {
+          "key": "cover",
+          "actual": 2.42,
+          "previous": 2.36
+        }
+      ],
+      "price": {
+        "base": 4592.86,
+        "confirmed": 4598.19,
+        "entry": 4589.43,
+        "exit": 4593.73
+      }
+    },
+    {
+      "id": "fomc:2026-01-28",
+      "kind": "fomc",
+      "at": "2026-01-28T19:00:00.000Z",
+      "period": "2026-01-28",
+      "eligible": true,
+      "timing": "official-statement",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "dataSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-01-28.zip",
+      "values": [
+        {
+          "key": "fed-range",
+          "actual": [
+            3.5,
+            3.75
+          ],
+          "previous": [
+            0,
+            0.25
+          ]
+        }
+      ],
+      "price": {
+        "base": 5284.43,
+        "confirmed": 5296.19,
+        "entry": 5295.73,
+        "exit": 5335.75
+      }
+    },
+    {
+      "id": "jobs:2026-01",
+      "kind": "jobs",
+      "at": "2026-02-11T13:30:00.000Z",
+      "period": "2026-01",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2025-11-01&coed=2026-01-01&vintage_date=2026-02-11",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-02-11.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 130,
+          "previous": 48
+        }
+      ],
+      "price": {
+        "base": 5085.73,
+        "confirmed": 5060.62,
+        "entry": 5070.25,
+        "exit": 5048.92
+      }
+    },
+    {
+      "id": "auction10:2026-02-11:91282CPZ8",
+      "kind": "auction10",
+      "at": "2026-02-11T18:00:00.000Z",
+      "period": "2026-02-11",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-02-11.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.177,
+          "previous": 4.173
+        },
+        {
+          "key": "cover",
+          "actual": 2.39,
+          "previous": 2.55
+        }
+      ],
+      "price": {
+        "base": 5091.83,
+        "confirmed": 5074.72,
+        "entry": 5078.88,
+        "exit": 5088.74
+      }
+    },
+    {
+      "id": "auction30:2026-02-12:912810UR7",
+      "kind": "auction30",
+      "at": "2026-02-12T18:00:00.000Z",
+      "period": "2026-02-12",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-02-12.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.75,
+          "previous": 4.825
+        },
+        {
+          "key": "cover",
+          "actual": 2.66,
+          "previous": 2.42
+        }
+      ],
+      "price": {
+        "base": 4939.1,
+        "confirmed": 4932.45,
+        "entry": 4906.16,
+        "exit": 4941.15
+      }
+    },
+    {
+      "id": "cpi:2026-01",
+      "kind": "cpi",
+      "at": "2026-02-13T13:30:00.000Z",
+      "period": "2026-01",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2025-11-01&coed=2026-01-01&vintage_date=2026-02-13",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-02-13.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.2,
+          "previous": 0.3
+        }
+      ],
+      "price": {
+        "base": 4966.77,
+        "confirmed": 4983.85,
+        "entry": 4981.2,
+        "exit": 4996.44
+      }
+    },
+    {
+      "id": "pce:2025-12",
+      "kind": "pce",
+      "at": "2026-02-20T13:30:00.000Z",
+      "period": "2025-12",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2025-10-01&coed=2025-12-01&vintage_date=2026-02-20",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-02-20.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.4,
+          "previous": 0.2
+        }
+      ],
+      "price": {
+        "base": 5033.26,
+        "confirmed": 5034,
+        "entry": 5044.42,
+        "exit": 5061.3
+      }
+    },
+    {
+      "id": "jobs:2026-02",
+      "kind": "jobs",
+      "at": "2026-03-06T13:30:00.000Z",
+      "period": "2026-02",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2025-12-01&coed=2026-02-01&vintage_date=2026-03-06",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-03-06.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": -92,
+          "previous": 126
+        }
+      ],
+      "price": {
+        "base": 5081.25,
+        "confirmed": 5118.07,
+        "entry": 5113.84,
+        "exit": 5089.11
+      }
+    },
+    {
+      "id": "cpi:2026-02",
+      "kind": "cpi",
+      "at": "2026-03-11T12:30:00.000Z",
+      "period": "2026-02",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2025-12-01&coed=2026-02-01&vintage_date=2026-03-11",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-03-11.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.3,
+          "previous": 0.2
+        }
+      ],
+      "price": {
+        "base": 5189.79,
+        "confirmed": 5179.56,
+        "entry": 5175.9,
+        "exit": 5158.72
+      }
+    },
+    {
+      "id": "auction10:2026-03-11:91282CPZ8",
+      "kind": "auction10",
+      "at": "2026-03-11T17:00:00.000Z",
+      "period": "2026-03-11",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-03-11.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.217,
+          "previous": 4.177
+        },
+        {
+          "key": "cover",
+          "actual": 2.45,
+          "previous": 2.39
+        }
+      ],
+      "price": {
+        "base": 5174.01,
+        "confirmed": 5174.19,
+        "entry": 5170.48,
+        "exit": 5175.31
+      }
+    },
+    {
+      "id": "auction30:2026-03-12:912810UR7",
+      "kind": "auction30",
+      "at": "2026-03-12T17:00:00.000Z",
+      "period": "2026-03-12",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-03-12.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.871,
+          "previous": 4.75
+        },
+        {
+          "key": "cover",
+          "actual": 2.45,
+          "previous": 2.66
+        }
+      ],
+      "price": {
+        "base": 5125.43,
+        "confirmed": 5123.6,
+        "entry": 5120.68,
+        "exit": 5109.82
+      }
+    },
+    {
+      "id": "pce:2026-01",
+      "kind": "pce",
+      "at": "2026-03-13T12:30:00.000Z",
+      "period": "2026-01",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2025-11-01&coed=2026-01-01&vintage_date=2026-03-13",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-03-13.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.4,
+          "previous": 0.4
+        }
+      ],
+      "price": {
+        "base": 5113.35,
+        "confirmed": 5110.68,
+        "entry": 5119.73,
+        "exit": 5109.5
+      }
+    },
+    {
+      "id": "fomc:2026-03-18",
+      "kind": "fomc",
+      "at": "2026-03-18T18:00:00.000Z",
+      "period": "2026-03-18",
+      "eligible": true,
+      "timing": "official-statement",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "dataSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-03-18.zip",
+      "values": [
+        {
+          "key": "fed-range",
+          "actual": [
+            3.5,
+            3.75
+          ],
+          "previous": [
+            0,
+            0.25
+          ]
+        }
+      ],
+      "price": {
+        "base": 4892.28,
+        "confirmed": 4890.24,
+        "entry": 4887.3,
+        "exit": 4865.96
+      }
+    },
+    {
+      "id": "jobs:2026-03",
+      "kind": "jobs",
+      "at": "2026-04-03T12:30:00.000Z",
+      "period": "2026-03",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-01-01&coed=2026-03-01&vintage_date=2026-04-03",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-04-03.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 178,
+          "previous": -133
+        }
+      ],
+      "price": {
+        "base": 4674.8,
+        "confirmed": 4671.33,
+        "entry": 4671.06,
+        "exit": 4673
+      }
+    },
+    {
+      "id": "auction10:2026-04-08:91282CPZ8",
+      "kind": "auction10",
+      "at": "2026-04-08T17:00:00.000Z",
+      "period": "2026-04-08",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-04-08.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.282,
+          "previous": 4.217
+        },
+        {
+          "key": "cover",
+          "actual": 2.43,
+          "previous": 2.45
+        }
+      ],
+      "price": {
+        "base": 4759.34,
+        "confirmed": 4759.86,
+        "entry": 4754.29,
+        "exit": 4730.6
+      }
+    },
+    {
+      "id": "pce:2026-02",
+      "kind": "pce",
+      "at": "2026-04-09T12:30:00.000Z",
+      "period": "2026-02",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2025-12-01&coed=2026-02-01&vintage_date=2026-04-09",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-04-09.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.4,
+          "previous": 0.4
+        }
+      ],
+      "price": {
+        "base": 4738.18,
+        "confirmed": 4743.95,
+        "entry": 4742.62,
+        "exit": 4769.4
+      }
+    },
+    {
+      "id": "auction30:2026-04-09:912810UR7",
+      "kind": "auction30",
+      "at": "2026-04-09T17:00:00.000Z",
+      "period": "2026-04-09",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-04-09.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.876,
+          "previous": 4.871
+        },
+        {
+          "key": "cover",
+          "actual": 2.39,
+          "previous": 2.45
+        }
+      ],
+      "price": {
+        "base": 4785.2,
+        "confirmed": 4790.42,
+        "entry": 4794.67,
+        "exit": 4782.61
+      }
+    },
+    {
+      "id": "cpi:2026-03",
+      "kind": "cpi",
+      "at": "2026-04-10T12:30:00.000Z",
+      "period": "2026-03",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-01-01&coed=2026-03-01&vintage_date=2026-04-10",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-04-10.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.9,
+          "previous": 0.3
+        }
+      ],
+      "price": {
+        "base": 4763.8,
+        "confirmed": 4770.37,
+        "entry": 4767.11,
+        "exit": 4772.24
+      }
+    },
+    {
+      "id": "fomc:2026-04-29",
+      "kind": "fomc",
+      "at": "2026-04-29T18:00:00.000Z",
+      "period": "2026-04-29",
+      "eligible": true,
+      "timing": "official-statement",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "dataSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-04-29.zip",
+      "values": [
+        {
+          "key": "fed-range",
+          "actual": [
+            3.5,
+            3.75
+          ],
+          "previous": [
+            0,
+            0.25
+          ]
+        }
+      ],
+      "price": {
+        "base": 4551.8,
+        "confirmed": 4530.17,
+        "entry": 4536.22,
+        "exit": 4551.54
+      }
+    },
+    {
+      "id": "pce:2026-03",
+      "kind": "pce",
+      "at": "2026-04-30T12:30:00.000Z",
+      "period": "2026-03",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-01-01&coed=2026-03-01&vintage_date=2026-04-30",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-04-30.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.3,
+          "previous": 0.4
+        }
+      ],
+      "price": {
+        "base": 4633.61,
+        "confirmed": 4629.23,
+        "entry": 4629.71,
+        "exit": 4620.38
+      }
+    },
+    {
+      "id": "jobs:2026-04",
+      "kind": "jobs",
+      "at": "2026-05-08T12:30:00.000Z",
+      "period": "2026-04",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-02-01&coed=2026-04-01&vintage_date=2026-05-08",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-05-08.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 115,
+          "previous": 185
+        }
+      ],
+      "price": {
+        "base": 4711.85,
+        "confirmed": 4725.01,
+        "entry": 4725.78,
+        "exit": 4741.12
+      }
+    },
+    {
+      "id": "cpi:2026-04",
+      "kind": "cpi",
+      "at": "2026-05-12T12:30:00.000Z",
+      "period": "2026-04",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-02-01&coed=2026-04-01&vintage_date=2026-05-12",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-05-12.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.6,
+          "previous": 0.9
+        }
+      ],
+      "price": {
+        "base": 4700.76,
+        "confirmed": 4705.11,
+        "entry": 4710.61,
+        "exit": 4695.01
+      }
+    },
+    {
+      "id": "auction10:2026-05-12:91282CQQ7",
+      "kind": "auction10",
+      "at": "2026-05-12T17:00:00.000Z",
+      "period": "2026-05-12",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-05-12.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.468,
+          "previous": 4.282
+        },
+        {
+          "key": "cover",
+          "actual": 2.4,
+          "previous": 2.43
+        }
+      ],
+      "price": {
+        "base": 4673.73,
+        "confirmed": 4679.3,
+        "entry": 4682.52,
+        "exit": 4684.49
+      }
+    },
+    {
+      "id": "auction30:2026-05-13:912810UU0",
+      "kind": "auction30",
+      "at": "2026-05-13T17:00:00.000Z",
+      "period": "2026-05-13",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-05-13.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.046,
+          "previous": 4.876
+        },
+        {
+          "key": "cover",
+          "actual": 2.3,
+          "previous": 2.39
+        }
+      ],
+      "price": {
+        "base": 4698.39,
+        "confirmed": 4702.78,
+        "entry": 4702.68,
+        "exit": 4693.29
+      }
+    },
+    {
+      "id": "pce:2026-04",
+      "kind": "pce",
+      "at": "2026-05-28T12:30:00.000Z",
+      "period": "2026-04",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-02-01&coed=2026-04-01&vintage_date=2026-05-28",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-05-28.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.2,
+          "previous": 0.3
+        }
+      ],
+      "price": {
+        "base": 4388.01,
+        "confirmed": 4405.17,
+        "entry": 4412.43,
+        "exit": 4428.49
+      }
+    },
+    {
+      "id": "jobs:2026-05",
+      "kind": "jobs",
+      "at": "2026-06-05T12:30:00.000Z",
+      "period": "2026-05",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-03-01&coed=2026-05-01&vintage_date=2026-06-05",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-06-05.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 172,
+          "previous": 179
+        }
+      ],
+      "price": {
+        "base": 4468.24,
+        "confirmed": 4448.08,
+        "entry": 4443.29,
+        "exit": 4387.04
+      }
+    },
+    {
+      "id": "cpi:2026-05",
+      "kind": "cpi",
+      "at": "2026-06-10T12:30:00.000Z",
+      "period": "2026-05",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-03-01&coed=2026-05-01&vintage_date=2026-06-10",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-06-10.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.5,
+          "previous": 0.6
+        }
+      ],
+      "price": {
+        "base": 4144.06,
+        "confirmed": 4164.01,
+        "entry": 4161.3,
+        "exit": 4188.61
+      }
+    },
+    {
+      "id": "auction10:2026-06-10:91282CQQ7",
+      "kind": "auction10",
+      "at": "2026-06-10T17:00:00.000Z",
+      "period": "2026-06-10",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-06-10.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.538,
+          "previous": 4.468
+        },
+        {
+          "key": "cover",
+          "actual": 2.57,
+          "previous": 2.4
+        }
+      ],
+      "price": {
+        "base": 4126.7,
+        "confirmed": 4122.89,
+        "entry": 4118.7,
+        "exit": 4117.01
+      }
+    },
+    {
+      "id": "auction30:2026-06-11:912810UU0",
+      "kind": "auction30",
+      "at": "2026-06-11T17:00:00.000Z",
+      "period": "2026-06-11",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-06-11.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.02,
+          "previous": 5.046
+        },
+        {
+          "key": "cover",
+          "actual": 2.33,
+          "previous": 2.3
+        }
+      ],
+      "price": {
+        "base": 4083.34,
+        "confirmed": 4078.65,
+        "entry": 4080.9,
+        "exit": 4163.25
+      }
+    },
+    {
+      "id": "fomc:2026-06-17",
+      "kind": "fomc",
+      "at": "2026-06-17T18:00:00.000Z",
+      "period": "2026-06-17",
+      "eligible": true,
+      "timing": "official-statement",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "dataSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-06-17.zip",
+      "values": [
+        {
+          "key": "fed-range",
+          "actual": [
+            3.5,
+            3.75
+          ],
+          "previous": [
+            0,
+            0.25
+          ]
+        }
+      ],
+      "price": {
+        "base": 4381.57,
+        "confirmed": 4287.97,
+        "entry": 4309.01,
+        "exit": 4247.32
+      }
+    },
+    {
+      "id": "pce:2026-05",
+      "kind": "pce",
+      "at": "2026-06-25T12:30:00.000Z",
+      "period": "2026-05",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-03-01&coed=2026-05-01&vintage_date=2026-06-25",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-06-25.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.3,
+          "previous": 0.3
+        }
+      ],
+      "price": {
+        "base": 3987.05,
+        "confirmed": 4008.36,
+        "entry": 4017.32,
+        "exit": 4015.56
+      }
+    },
+    {
+      "id": "jobs:2026-06",
+      "kind": "jobs",
+      "at": "2026-07-02T12:30:00.000Z",
+      "period": "2026-06",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-04-01&coed=2026-06-01&vintage_date=2026-07-02",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-07-02.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 57,
+          "previous": 129
+        }
+      ],
+      "price": {
+        "base": 4067.19,
+        "confirmed": 4134.82,
+        "entry": 4126.29,
+        "exit": 4142.73
+      }
+    },
+    {
+      "id": "auction10:2026-07-08:91282CQQ7",
+      "kind": "auction10",
+      "at": "2026-07-08T17:00:00.000Z",
+      "period": "2026-07-08",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-07-08.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.58,
+          "previous": 4.538
+        },
+        {
+          "key": "cover",
+          "actual": 2.59,
+          "previous": 2.57
+        }
+      ],
+      "price": {
+        "base": 4066.02,
+        "confirmed": 4067.81,
+        "entry": 4068.84,
+        "exit": 4074.72
+      }
+    },
+    {
+      "id": "auction30:2026-07-09:912810UU0",
+      "kind": "auction30",
+      "at": "2026-07-09T17:00:00.000Z",
+      "period": "2026-07-09",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-07-09.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.058,
+          "previous": 5.02
+        },
+        {
+          "key": "cover",
+          "actual": 2.44,
+          "previous": 2.33
+        }
+      ],
+      "price": {
+        "base": 4129.79,
+        "confirmed": 4128.95,
+        "entry": 4128.3,
+        "exit": 4128.74
+      }
+    },
+    {
+      "id": "cpi:2026-06",
+      "kind": "cpi",
+      "at": "2026-07-14T12:30:00.000Z",
+      "period": "2026-06",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-04-01&coed=2026-06-01&vintage_date=2026-07-14",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-07-14.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": -0.4,
+          "previous": 0.5
+        }
+      ],
+      "price": {
+        "base": 4032.19,
+        "confirmed": 4094.67,
+        "entry": 4086.93,
+        "exit": 4084.88
+      }
+    },
+    {
+      "id": "fomc:2026-07-29",
+      "kind": "fomc",
+      "at": "2026-07-29T18:00:00.000Z",
+      "period": "2026-07-29",
+      "eligible": true,
+      "timing": "official-statement",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "dataSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-07-29.zip",
+      "values": [
+        {
+          "key": "fed-range",
+          "actual": [
+            3.5,
+            3.75
+          ],
+          "previous": [
+            0,
+            0.25
+          ]
+        }
+      ],
+      "price": {
+        "base": 4051.24,
+        "confirmed": 4086.8,
+        "entry": 4077.29,
+        "exit": 4103.15
+      }
+    },
+    {
+      "id": "pce:2026-06",
+      "kind": "pce",
+      "at": "2026-07-30T12:30:00.000Z",
+      "period": "2026-06",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-04-01&coed=2026-06-01&vintage_date=2026-07-30",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-07-30.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.1,
+          "previous": 0.3
+        }
+      ],
+      "price": {
+        "base": 4086.67,
+        "confirmed": 4085.24,
+        "entry": 4083.38,
+        "exit": 4102.68
+      }
+    },
+    {
+      "id": "jobs:2026-07",
+      "kind": "jobs",
+      "at": "2026-08-07T12:30:00.000Z",
+      "period": "2026-07",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-05-01&coed=2026-07-01&vintage_date=2026-08-07",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-08-07.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": -23,
+          "previous": 20
+        }
+      ],
+      "price": {
+        "base": 4313.61,
+        "confirmed": 4367.49,
+        "entry": 4369.96,
+        "exit": 4356
+      }
+    },
+    {
+      "id": "cpi:2026-07",
+      "kind": "cpi",
+      "at": "2026-08-12T12:30:00.000Z",
+      "period": "2026-07",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-05-01&coed=2026-07-01&vintage_date=2026-08-12",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-08-12.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.1,
+          "previous": -0.4
+        }
+      ],
+      "price": {
+        "base": 4432.98,
+        "confirmed": 4432.25,
+        "entry": 4425.94,
+        "exit": 4431.58
+      }
+    },
+    {
+      "id": "auction10:2026-08-12:91282CRF0",
+      "kind": "auction10",
+      "at": "2026-08-12T17:00:00.000Z",
+      "period": "2026-08-12",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-08-12.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.683,
+          "previous": 4.58
+        },
+        {
+          "key": "cover",
+          "actual": 2.53,
+          "previous": 2.59
+        }
+      ],
+      "price": {
+        "base": 4406.04,
+        "confirmed": 4407.88,
+        "entry": 4407.52,
+        "exit": 4412.36
+      }
+    },
+    {
+      "id": "auction30:2026-08-13:912810UW6",
+      "kind": "auction30",
+      "at": "2026-08-13T17:00:00.000Z",
+      "period": "2026-08-13",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-08-13.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.216,
+          "previous": 5.058
+        },
+        {
+          "key": "cover",
+          "actual": 2.39,
+          "previous": 2.44
+        }
+      ],
+      "price": {
+        "base": 4371.47,
+        "confirmed": 4376.42,
+        "entry": 4372.71,
+        "exit": 4368.36
+      }
+    },
+    {
+      "id": "pce:2026-07",
+      "kind": "pce",
+      "at": "2026-08-26T12:30:00.000Z",
+      "period": "2026-07",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-05-01&coed=2026-07-01&vintage_date=2026-08-26",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-08-26.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.2,
+          "previous": 0.1
+        }
+      ],
+      "price": {
+        "base": 4634.67,
+        "confirmed": 4625.74,
+        "entry": 4626.97,
+        "exit": 4628.73
+      }
+    },
+    {
+      "id": "jobs:2026-08",
+      "kind": "jobs",
+      "at": "2026-09-04T12:30:00.000Z",
+      "period": "2026-08",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-06-01&coed=2026-08-01&vintage_date=2026-09-04",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-09-04.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 162,
+          "previous": 21
+        }
+      ],
+      "price": {
+        "base": 4478.19,
+        "confirmed": 4397.68,
+        "entry": 4401.32,
+        "exit": 4432.97
+      }
+    },
+    {
+      "id": "auction10:2026-09-09:91282CRF0",
+      "kind": "auction10",
+      "at": "2026-09-09T17:00:00.000Z",
+      "period": "2026-09-09",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-09-09.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 4.834,
+          "previous": 4.683
+        },
+        {
+          "key": "cover",
+          "actual": 2.71,
+          "previous": 2.53
+        }
+      ],
+      "price": {
+        "base": 4414.04,
+        "confirmed": 4420.88,
+        "entry": 4420.39,
+        "exit": 4423.21
+      }
+    },
+    {
+      "id": "auction30:2026-09-10:912810UW6",
+      "kind": "auction30",
+      "at": "2026-09-10T17:00:00.000Z",
+      "period": "2026-09-10",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-09-10.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.308,
+          "previous": 5.216
+        },
+        {
+          "key": "cover",
+          "actual": 2.61,
+          "previous": 2.39
+        }
+      ],
+      "price": {
+        "base": 4368.98,
+        "confirmed": 4367.37,
+        "entry": 4369.19,
+        "exit": 4347.56
+      }
+    },
+    {
+      "id": "cpi:2026-08",
+      "kind": "cpi",
+      "at": "2026-09-11T12:30:00.000Z",
+      "period": "2026-08",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-06-01&coed=2026-08-01&vintage_date=2026-09-11",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-09-11.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.4,
+          "previous": 0.1
+        }
+      ],
+      "price": {
+        "base": 4345.64,
+        "confirmed": 4358.93,
+        "entry": 4366.95,
+        "exit": 4397.87
+      }
+    },
+    {
+      "id": "fomc:2026-09-16",
+      "kind": "fomc",
+      "at": "2026-09-16T18:00:00.000Z",
+      "period": "2026-09-16",
+      "eligible": true,
+      "timing": "official-statement",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "dataSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-09-16.zip",
+      "values": [
+        {
+          "key": "fed-range",
+          "actual": [
+            3.75,
+            4
+          ],
+          "previous": [
+            0,
+            0.25
+          ]
+        }
+      ],
+      "price": {
+        "base": 4367.07,
+        "confirmed": 4317.77,
+        "entry": 4325.72,
+        "exit": 4256.77
+      }
+    },
+    {
+      "id": "pce:2026-08",
+      "kind": "pce",
+      "at": "2026-09-30T12:30:00.000Z",
+      "period": "2026-08",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-06-01&coed=2026-08-01&vintage_date=2026-09-30",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-09-30.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.2,
+          "previous": 0.1
+        }
+      ],
+      "price": {
+        "base": 4198.4,
+        "confirmed": 4218.15,
+        "entry": 4214.27,
+        "exit": 4185.4
+      }
+    },
+    {
+      "id": "jobs:2026-09",
+      "kind": "jobs",
+      "at": "2026-10-02T12:30:00.000Z",
+      "period": "2026-09",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-07-01&coed=2026-09-01&vintage_date=2026-10-02",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-10-02.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 29,
+          "previous": 133
+        }
+      ],
+      "price": {
+        "base": 4189.7,
+        "confirmed": 4214.65,
+        "entry": 4215.08,
+        "exit": 4194.96
+      }
+    },
+    {
+      "id": "auction10:2026-10-07:91282CRF0",
+      "kind": "auction10",
+      "at": "2026-10-07T17:00:00.000Z",
+      "period": "2026-10-07",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-10-07.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.3,
+          "previous": 4.834
+        },
+        {
+          "key": "cover",
+          "actual": 2.77,
+          "previous": 2.71
+        }
+      ],
+      "price": {
+        "base": 4114.31,
+        "confirmed": 4125.44,
+        "entry": 4125.91,
+        "exit": 4118.73
+      }
+    },
+    {
+      "id": "auction30:2026-10-08:912810UW6",
+      "kind": "auction30",
+      "at": "2026-10-08T17:00:00.000Z",
+      "period": "2026-10-08",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-10-08.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.618,
+          "previous": 5.308
+        },
+        {
+          "key": "cover",
+          "actual": 2.54,
+          "previous": 2.61
+        }
+      ],
+      "price": {
+        "base": 4129.15,
+        "confirmed": 4137.62,
+        "entry": 4149.22,
+        "exit": 4131.78
+      }
+    },
+    {
+      "id": "cpi:2026-09",
+      "kind": "cpi",
+      "at": "2026-10-14T12:30:00.000Z",
+      "period": "2026-09",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-07-01&coed=2026-09-01&vintage_date=2026-10-14",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-10-14.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.6,
+          "previous": 0.4
+        }
+      ],
+      "price": {
+        "base": 4160.94,
+        "confirmed": 4101.5,
+        "entry": 4113.38,
+        "exit": 4107.02
+      }
+    },
+    {
+      "id": "fomc:2026-10-28",
+      "kind": "fomc",
+      "at": "2026-10-28T18:00:00.000Z",
+      "period": "2026-10-28",
+      "eligible": true,
+      "timing": "official-statement",
+      "calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "dataSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-10-28.zip",
+      "values": [
+        {
+          "key": "fed-range",
+          "actual": [
+            3.75,
+            4
+          ],
+          "previous": [
+            0,
+            0.25
+          ]
+        }
+      ],
+      "price": {
+        "base": 4049.08,
+        "confirmed": 4041.85,
+        "entry": 4040.79,
+        "exit": 4057.71
+      }
+    },
+    {
+      "id": "pce:2026-09",
+      "kind": "pce",
+      "at": "2026-10-29T12:30:00.000Z",
+      "period": "2026-09",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-07-01&coed=2026-09-01&vintage_date=2026-10-29",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-10-29.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.3,
+          "previous": 0.3
+        }
+      ],
+      "price": {
+        "base": 4032.34,
+        "confirmed": 4033.06,
+        "entry": 4031.44,
+        "exit": 4036.96
+      }
+    },
+    {
+      "id": "jobs:2026-10",
+      "kind": "jobs",
+      "at": "2026-11-06T13:30:00.000Z",
+      "period": "2026-10",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-08-01&coed=2026-10-01&vintage_date=2026-11-06",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-11-06.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": 165,
+          "previous": 60
+        }
+      ],
+      "price": {
+        "base": 4067.21,
+        "confirmed": 4055.98,
+        "entry": 4060.11,
+        "exit": 4055.31
+      }
+    },
+    {
+      "id": "cpi:2026-10",
+      "kind": "cpi",
+      "at": "2026-11-10T13:30:00.000Z",
+      "period": "2026-10",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&cosd=2026-08-01&coed=2026-10-01&vintage_date=2026-11-10",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-11-10.zip",
+      "values": [
+        {
+          "key": "mom",
+          "actual": 0.4,
+          "previous": 0.6
+        }
+      ],
+      "price": {
+        "base": 4078.34,
+        "confirmed": 4063.76,
+        "entry": 4065.1,
+        "exit": 4042.39
+      }
+    },
+    {
+      "id": "auction10:2026-11-10:91282CRX1",
+      "kind": "auction10",
+      "at": "2026-11-10T18:00:00.000Z",
+      "period": "2026-11-10",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-11-10.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.02,
+          "previous": 5.3
+        },
+        {
+          "key": "cover",
+          "actual": 2.46,
+          "previous": 2.77
+        }
+      ],
+      "price": {
+        "base": 4025.05,
+        "confirmed": 4025.03,
+        "entry": 4026.08,
+        "exit": 4036.05
+      }
+    },
+    {
+      "id": "auction30:2026-11-12:912810UY2",
+      "kind": "auction30",
+      "at": "2026-11-12T18:00:00.000Z",
+      "period": "2026-11-12",
+      "eligible": false,
+      "timing": "auction-cutoff",
+      "calendar": "https://www.treasurydirect.gov/auctions/upcoming/",
+      "dataSource": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-11-12.zip",
+      "values": [
+        {
+          "key": "high-yield",
+          "actual": 5.441,
+          "previous": 5.618
+        },
+        {
+          "key": "cover",
+          "actual": 2.36,
+          "previous": 2.54
+        }
+      ],
+      "price": {
+        "base": 3881.2,
+        "confirmed": 3887.65,
+        "entry": 3887.68,
+        "exit": 3888.48
+      }
+    },
+    {
+      "id": "pce:2026-10",
+      "kind": "pce",
+      "at": "2026-11-25T13:30:00.000Z",
+      "period": "2026-10",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bea.gov/news/schedule",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2026-08-01&coed=2026-10-01&vintage_date=2026-11-25",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-11-25.zip",
+      "values": [
+        {
+          "key": "core-pce-mom",
+          "actual": 0.3,
+          "previous": 0.3
+        }
+      ],
+      "price": {
+        "base": 3515.45,
+        "confirmed": 3483.97,
+        "entry": 3489.29,
+        "exit": 3468.08
+      }
+    },
+    {
+      "id": "jobs:2026-11",
+      "kind": "jobs",
+      "at": "2026-12-04T13:30:00.000Z",
+      "period": "2026-11",
+      "eligible": true,
+      "timing": "release-day-vintage",
+      "calendar": "https://www.bls.gov/schedule/2026/home.htm",
+      "dataSource": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-09-01&coed=2026-11-01&vintage_date=2026-12-04",
+      "priceSource": "https://data.binance.vision/data/futures/um/daily/klines/XAUUSDT/5m/XAUUSDT-5m-2026-12-04.zip",
+      "values": [
+        {
+          "key": "net",
+          "actual": -6,
+          "previous": 144
+        }
+      ],
+      "price": {
+        "base": 3646.92,
+        "confirmed": 3717.77,
+        "entry": 3713.4,
+        "exit": 3730.42
+      }
+    }
+  ]
+}

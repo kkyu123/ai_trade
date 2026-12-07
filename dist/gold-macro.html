@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1420">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="黄金宏观日历：非农、CPI、PCE、美联储利率和美债拍卖，查看北京时间倒计时及官方公布值。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'">
+  <meta name="description" content="黄金宏观日历：北京时间倒计时、官方公布值和币安 XAUUSDT 发布后走势与方向判断。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self' https://fapi.binance.com">
   <title>黄金宏观日历 · AI Trade</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./theme.css">
@@ -54,6 +54,30 @@
         </div>
         <p class="muted macro-snapshot" id="macro-state" role="status" aria-live="polite">正在读最近一次官方数据检查…</p>
       </div>
+    </section>
+    <section class="panel macro-signal" id="macro-signal" aria-labelledby="macro-signal-title">
+      <header class="macro-signal-head">
+        <div>
+          <p class="eyebrow warm">XAUUSDT · EVENT STUDY</p>
+          <h2 id="macro-signal-title" tabindex="-1">数据公布后，多空判断</h2>
+          <p class="muted small">先看数据较上期的变化，再用黄金实际走势和同类历史验证。</p>
+        </div>
+        <label class="macro-signal-select">选择事件（北京时间）
+          <select id="macro-signal-event"><option value="">自动：跟随当前或下一项</option></select>
+        </label>
+      </header>
+      <div class="macro-signal-verdict" id="macro-signal-verdict" role="status">
+        <strong id="macro-signal-badge" data-side="flat">观望</strong>
+        <div><p id="macro-signal-name">等待读取日程</p><p id="macro-signal-reason" class="muted small"></p></div>
+      </div>
+      <dl class="macro-signal-grid" id="macro-signal-stats"></dl>
+      <div class="macro-signal-sources muted small" id="macro-signal-sources" hidden></div>
+      <details class="macro-signal-history" id="macro-signal-history">
+        <summary>查看同类历史走势与样本口径</summary>
+        <p class="muted small" id="macro-signal-history-note"></p>
+        <div class="macro-signal-table" id="macro-signal-rows"></div>
+      </details>
+      <p class="muted small macro-footnote">窗口：公布后第 15 分钟确认，第 20 分钟起仅复盘。和当时可见的上期值比较，不是和市场预期比；回放按双边合计 0.15% 成本估算。</p>
     </section>
     <div class="macro-filter-bar">
       <div id="macro-filters" class="macro-filters" role="group" aria-label="按数据类型筛选"></div>

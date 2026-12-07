@@ -11,12 +11,14 @@ const seed=JSON.parse(await readFile(new URL('data/healthcare.json',files),'utf8
 const macroCore=await readFile(new URL('gold-macro-core.js',files),'utf8');
 const macroSync=await readFile(new URL('../worker/gold-macro-sync.js',import.meta.url),'utf8');
 const macroSeed=JSON.parse(await readFile(new URL('data/gold-macro.json',files),'utf8'));
+const macroStudy=JSON.parse(await readFile(new URL('data/gold-event-study.json',files),'utf8'));
 const assets={};
 for(const entry of await readdir(files,{withFileTypes:true})) {
   if(entry.isFile()&&['.html','.css','.js','.svg'].includes(extname(entry.name))) assets['/'+entry.name]=await readFile(new URL(entry.name,files),'utf8');
 }
 assets['/data/healthcare.json']=JSON.stringify(seed);
 assets['/data/gold-macro.json']=JSON.stringify(macroSeed);
+assets['/data/gold-event-study.json']=JSON.stringify(macroStudy);
 if(!assets['/index.html']||!assets['/healthcare.html']||!assets['/gold-macro.html']) throw new Error('Required site pages are missing');
 await mkdir(new URL('server/',files),{recursive:true});
 await mkdir(new URL('.openai/',files),{recursive:true});

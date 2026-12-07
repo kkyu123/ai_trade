@@ -91,10 +91,10 @@ test('拍卖按原始期限区分续发和 TIPS；到点空数据仍等待，官
   };
   assert.equal(service.parse.treasury([row,{...row,inflationProtected:'Yes'}]).length,1);
   const seed={version:1,calendarCheckedAt:iso(fixed),events:[event]};
-  let now=fixed, stored=null, ready=false, attempts=0;
+  let now=fixed, stored=null, ready=false, revised=false, attempts=0;
   const handler=createGoldMacroService(G,{clock:()=>now,fetcher:async u=>{
     attempts++;
-    if(u.includes('/auctioned'))return Response.json([{...row,highYield:ready?'5.111':'',bidToCoverRatio:ready?'2.36':''}]);
+    if(u.includes('/auctioned'))return Response.json([{...row,highYield:ready?(revised?'5.211':'5.111'):'',bidToCoverRatio:ready?'2.36':''}]);
     if(u.includes('/announced'))return Response.json([row,{...row,competitiveAuctionCloseDate:'2026-11-10T00:00:00',highYield:'5.02',bidToCoverRatio:'2.4'}]);
     if(u.includes('/auctions_query'))return Response.json({data:[{security_type:'Note',original_security_term:'10-Year',inflation_index_security:'No',
       auction_date:'2025-12-10',closing_time_comp:'01:00 PM',cusip:'91282CPZ7',high_yield:'4.5',bid_to_cover_ratio:'2.5'}]});
@@ -116,7 +116,16 @@ test('拍卖按原始期限区分续发和 TIPS；到点空数据仍等待，官
   assert.equal(announced.result.measures[0].actual,5.111);
   assert.equal(announced.result.measures[0].previous.value,5.02);
   assert.equal(announced.result.measures[0].yearAgo.value,4.5);
+  assert.equal(announced.studyObservation.syncedAt,iso(now));
+  assert.equal(announced.studyObservation.measures[0].actual,5.111);
   assert.deepEqual((await read()).events[0],stored.events[0]);
+  revised=true;now+=25*60_000;
+  const later=(await handler.sync(stored,now,true)).events.find(e=>e.id===event.id);
+  assert.equal(later.result.measures[0].actual,5.211);
+  assert.deepEqual(later.studyObservation,announced.studyObservation);
+  const late=(await handler.sync(seed,now,true)).events.find(e=>e.id===event.id);
+  assert.ok(late.result);
+  assert.equal(late.studyObservation,undefined);
   assert.equal((await handler.route(new Request(req.url,{method:'POST'}),{bucket,seed})).status,405);
 });
 

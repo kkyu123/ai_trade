@@ -1,4 +1,5 @@
 import { GoldMacro as G } from './gold-macro-core.js';
+import { attachGoldEventStudy } from './gold-event-study.js';
 
 const $=id=>document.getElementById(id);
 const nodes={
@@ -10,6 +11,7 @@ const minute=60_000, day=1_440*minute;
 const counts=[...nodes.clock.querySelectorAll('[data-count]')];
 const state={data:null,filter:'all',next:null,loading:false,poll:null,offset:0,fallback:false,expanded:null};
 const safeNow=()=>Date.now()+state.offset;
+const study=attachGoldEventStudy(safeNow);
 function node(tag,cls,text){
   const el=document.createElement(tag);
   if(cls)el.className=cls;
@@ -99,6 +101,8 @@ function renderRelease(e,index){
   const a=link(e.result.source,'核对官方数据'), c=link(e.calendar,'核对发布时间');
   if(a)sources.append(a);
   if(c)sources.append(c);
+  const replay=node('button','macro-signal-replay','查看黄金方向复盘');replay.type='button';
+  replay.addEventListener('click',()=>study.choose(e.id,true));sources.append(replay);
   sources.append(node('span',null,'采集 '+G.formatBj(e.result.syncedAt,true)+' 北京时间'));
   panel.append(sources);box.append(panel);
   summary.addEventListener('click',()=>{state.expanded=box.open?'':e.id;});
@@ -134,12 +138,14 @@ function render(){
   const rows=[...pending,...upcoming];
   nodes.agenda.replaceChildren(...(rows.length?rows.map(e=>renderAgenda(e,now)):[node('li','muted','这个类别暂无已确认日程。')]));
   nodes.results.replaceChildren(...(published.length?published.map(renderRelease):[node('p','muted','暂无已同步的当期官方值。')]));
+  study.update(view,state.filter,!state.fallback&&!snap.degraded&&snap.origin==='live');
   tick(false);
 }
 function tick(onExpiry=true){
   const parts=state.next?G.countdown(state.next.at,safeNow()):null;
   if(!parts&&state.next&&onExpiry){render();void refresh();return;}
   counts.forEach((el,i)=>{const value=parts?String(parts[i]).padStart(2,'0'):'—';if(el.textContent!==value)el.textContent=value;});
+  study.tick();
 }
 function scheduleNext(){
   clearTimeout(state.poll);
@@ -147,7 +153,8 @@ function scheduleNext(){
   const now=safeNow();
   const eventDistance=state.next?Date.parse(state.next.at)-now:Infinity;
   const dueRecent=state.data?.events.some(e=>G.eventStatus(e,now)==='awaiting'&&now-Date.parse(e.at)<30*minute);
-  const delay=dueRecent||eventDistance<2*minute?25_000:Math.min(5*minute, Math.max(25_000,eventDistance+1000));
+  const dueStudy=state.data?.events.some(e=>!e.studyObservation&&Date.parse(e.at)<=now&&now-Date.parse(e.at)<20*minute);
+  const delay=dueRecent||dueStudy||eventDistance<2*minute?25_000:Math.min(5*minute, Math.max(25_000,eventDistance+1000));
   state.poll=setTimeout(()=>void refresh(),delay);
 }
 async function get(url,timeout){

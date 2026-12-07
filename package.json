@@ -10,6 +10,7 @@
     "monitor": "pwsh -NoProfile -File scripts/market-scan.ps1",
     "monitor:healthcare": "pwsh -NoProfile -File scripts/healthcare-quotes.ps1",
     "build:site": "node scripts/build-site-worker.mjs",
-    "seed:macro": "node scripts/gold-macro-seed.mjs"
+    "seed:macro": "node scripts/gold-macro-seed.mjs",
+    "seed:gold-study": "node scripts/gold-event-study.mjs"
   }
 }

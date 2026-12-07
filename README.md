@@ -40,6 +40,10 @@ AI 医疗模块可用 `npm run monitor:healthcare` 单独核对已收盘日线�
 
 本地 `npm start` 提供同样的读取接口、进程内缓存与带时间的静态备份；`npm run seed:macro` 从公开数据源重新生成备份。首次启动、静态部署或网络异常时也可直接打开 `dist/data/gold-macro.json`。只有功能调整才重新发布站点，常规数据同步不生成发布版本。
 
+「数据公布后，多空判断」以 XAUUSDT 永续为唯一价格标的。公布值对比当时可见的上期，不使用市场一致预期；首个完整 15 分钟同向涨跌至少 0.10% 后，才对照同类同向的已完成样本。至少 5 次、净胜率 ≥ 70%，且 0.15% 常规与 0.30% 压力成本下的中位收益为正，才在第 15–20 分钟显示偏多/偏空。复盘用第 20 分钟开盘至第 80 分钟收盘，不用未来数据，也不模拟实际成交。
+
+`npm run seed:gold-study` 从 ALFRED 发布日档案、官方公告和 Binance 5 分钟成交 K 线生成可复现的历史底稿。新发布事件由现有接口保留首份及时的官源数据，页面读取对应历史 K 线；迟到或无精确公布时间的记录仅用于复盘。美债窗口以竞标截止为锚，须在窗口内收到财政部结果才计入方向样本；早期只有截止时间的记录是参考组。查看[手册](dist/guide.html#gold-macro)中的完整阈值。
+
 | 路径 | 用途 |
 |---|---|
 | `dist/index.html` | 行情、回放与风险测算 |
@@ -49,6 +53,7 @@ AI 医疗模块可用 `npm run monitor:healthcare` 单独核对已收盘日线�
 | `dist/market-watch.js` | 黄金小时与美股异动规则；AI 看板的固定股票清单 |
 | `dist/healthcare.html`、`dist/healthcare-core.js` | AI 医疗观察界面、日线及事件口径 |
 | `dist/gold-macro.html`、`dist/gold-macro-core.js` | 黄金日历、时区、倒计时和可比口径 |
+| `dist/gold-event-study*.js`、`dist/data/gold-event-study.json` | 多空规则、逐事件复盘与带来源的预载档案 |
 | `worker/gold-macro-sync.js`、`scripts/gold-macro-seed.mjs` | 公开数据采集、等待／重试策略、R2 快照与本地备份 |
 | `worker/healthcare-worker.js` | 私有站点日更接口和 R2 快照 |
 | `scripts/market-scan.ps1` | 手动或定时采集的只读行情检查 |

@@ -12,7 +12,7 @@ test('静态入口、手册目录和资源路径在项目子路径部署下闭�
     const policy=html.match(/\bconnect-src ([^";]+)/u)?.[1];
     assert.equal(policy,page==='index.html'
       ? 'https://api.gold-api.com https://xaus.com https://data-api.binance.vision https://fapi.binance.com'
-      : page==='healthcare.html'||page==='gold-macro.html' ? "'self'" : "'none'");
+      : page==='gold-macro.html' ? "'self' https://fapi.binance.com" : page==='healthcare.html' ? "'self'" : "'none'");
     if(page==='index.html') {
       assert.match(html,/frame-src https:\/\/www\.tradingview-widget\.com"/u);
       assert.match(html,/<option value="gold-perp">/u);
